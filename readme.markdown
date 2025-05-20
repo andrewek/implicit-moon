@@ -11,7 +11,9 @@ entirely at your own risk, with no promise of support or anything like that.
 
 ## Running Locally
 
-After you install, `yarn start` to run it, then off you go to `http://localhost:8080`. `CTRL+C` to stop the server. It should reload any time you make a change to the watched files.
+After you install, `yarn start` to run it, then off you go to
+`http://localhost:8080`. `CTRL+C` to stop the server. It should reload any time
+you make a change to the watched files.
 
 ## The Broad Lay of the Land
 

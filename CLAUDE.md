@@ -2,6 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Documentation
+
+- **README**: `readme.markdown` (project overview and setup instructions)
+- **Plan documents**: Located in `plans/` directory, formatted as to-do lists
+
 ## Project Overview
 
 This is a static blog site built with Eleventy 3.0 and styled with Tailwind CSS. It publishes to https://implicitmoon.com via Netlify.

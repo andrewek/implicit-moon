@@ -14,3 +14,15 @@
   {{ postMeta(post.date, post.content) }}
 </li>
 {% endmacro %}
+
+{% macro postsByYear(posts) %}
+{# byYear expects oldest first, and lists the newest first #}
+{% for group in posts | byYear %}
+  <section aria-labelledby="y{{ group.year }}" class="mb-12">
+    <h2 id="y{{ group.year }}" class="section-label">{{ group.year }}</h2>
+    <ul class="post-list">
+      {% for post in group.posts %}{{ postSummary(post) }}{% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+{% endmacro %}

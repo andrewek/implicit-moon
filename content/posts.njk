@@ -10,7 +10,7 @@ pagination:
 permalink: "/posts/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 ownHeader: true
 ---
-{% from "partials/post-meta.njk" import postSummary %}
+{% from "partials/post-meta.njk" import postsByYear %}
 
 <header class="py-8 sm:py-12">
   <h1 class="page-title">{{ title }}</h1>
@@ -18,15 +18,8 @@ ownHeader: true
   <p class="mt-3 text-sm"><a class="quiet-link" href="/tags/">Browse by tag →</a></p>
 </header>
 
-{# byYear expects oldest first, and pagination hands us newest first #}
-{% for group in pagePosts | reverse | byYear %}
-  <section aria-labelledby="y{{ group.year }}" class="mb-12">
-    <h2 id="y{{ group.year }}" class="section-label">{{ group.year }}</h2>
-    <ul class="post-list">
-      {% for post in group.posts %}{{ postSummary(post) }}{% endfor %}
-    </ul>
-  </section>
-{% endfor %}
+{# pagination hands us newest first; postsByYear wants oldest first #}
+{{ postsByYear(pagePosts | reverse) }}
 
 {% if pagination.pages.length > 1 %}
   <nav class="pager" aria-label="Pages of posts">

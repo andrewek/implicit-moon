@@ -10,18 +10,11 @@ eleventyComputed:
   description: "Every post tagged {{ tagName }}"
 ownHeader: true
 ---
-{% from "partials/post-meta.njk" import postSummary %}
+{% from "partials/post-meta.njk" import postsByYear %}
 
 <header class="py-8 sm:py-12">
   <h1 class="page-title">{{ title }}</h1>
   <p class="mt-3 text-sm"><a class="quiet-link" href="/tags/">← All tags</a></p>
 </header>
 
-{% for group in collections[tagName] | byYear %}
-  <section aria-labelledby="y{{ group.year }}" class="mb-12">
-    <h2 id="y{{ group.year }}" class="section-label">{{ group.year }}</h2>
-    <ul class="post-list">
-      {% for post in group.posts %}{{ postSummary(post) }}{% endfor %}
-    </ul>
-  </section>
-{% endfor %}
+{{ postsByYear(collections[tagName]) }}

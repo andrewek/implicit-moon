@@ -4,6 +4,7 @@ import { moonSvg } from "./lib/moon.js"
 import { mermaidPlugin } from "./lib/mermaid.js"
 import { mathPlugin } from "./lib/math.js"
 import { chartsPlugin } from "./lib/charts.js"
+import { embedsPlugin } from "./lib/embeds.js"
 import footnote from "markdown-it-footnote"
 import anchor from "markdown-it-anchor"
 import { feedPlugin } from "@11ty/eleventy-plugin-rss"
@@ -37,6 +38,9 @@ export default async function(eleventyConfig) {
 
   // <!-- chart: column --> above a table; see lib/charts.js
   eleventyConfig.addPlugin(chartsPlugin)
+
+  // A YouTube link on its own line; see lib/embeds.js
+  eleventyConfig.addPlugin(embedsPlugin)
 
   // [^1] footnotes, numbered without the default square brackets
   eleventyConfig.amendLibrary("md", (md) => {

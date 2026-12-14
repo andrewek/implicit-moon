@@ -7,3 +7,5 @@
   NODE_VERSION = "22"
   # Use the SVGs committed in content/diagrams/; never draw them during a deploy
   DRAW_DIAGRAMS = "false"
+  # Likewise for video titles and thumbnails in content/embeds/
+  FETCH_EMBEDS = "false"

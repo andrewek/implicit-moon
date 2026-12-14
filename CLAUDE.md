@@ -132,6 +132,11 @@ A `<!-- chart: column -->` or `<!-- chart: bar -->` comment above a Markdown
 table draws it with Charts.css (`lib/charts.js`, themed in `assets/charts.css`).
 Those two stylesheets load only on posts with a chart.
 
+A YouTube URL on a line of its own becomes a click-to-play preview
+(`lib/embeds.js`, `assets/embeds.js`). `yarn start` or `yarn build` fetches the
+title and thumbnail into `content/embeds/`. Commit those files: like diagrams,
+they are never fetched during a deploy.
+
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
 anchors, reading time and the publish-date moon phase are all generated
 automatically.

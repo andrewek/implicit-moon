@@ -63,6 +63,23 @@ The first column is the labels; each other column (up to four) is a series of
 numbers, 0 or more. Keep labels short so they fit on a phone. The table stays
 available under "Show data", and the build fails if a chart can't be drawn.
 
+## YouTube Videos
+
+Paste a video's URL on a line of its own:
+
+```markdown
+Here's the clip:
+
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+```
+
+Readers see a preview, and the player loads only when they press play. Start
+times (`&t=90s`) work. A URL inside a sentence or a `[link](…)` stays a link.
+
+The title and thumbnail are fetched once, by `yarn start` or `yarn build`, and
+saved to `content/embeds/`. **Commit those files** with the post. The video has
+to be public and allow embedding, or the build fails.
+
 ## Accessibility Audit
 
 With the dev server running (`yarn start`), run this in another terminal:

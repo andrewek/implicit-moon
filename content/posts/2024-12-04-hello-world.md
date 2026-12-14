@@ -190,9 +190,12 @@ These are drawn with [Charts.css](https://chartscss.org/). WE DARED.
 
 ## Media Embeds?
 
-One of the cool features of Substack is that it offers a really nice embed
-feature where you can just drop a Twitter, YouTube, etc. URL and it builds the
-embed for you. That'd be cool to have here.
+Paste a YouTube link on a line of its own and it becomes a player:
+
+https://www.youtube.com/watch?v=9ZrSV5HZhss
+
+A link inside a sentence, like [this one](https://youtu.be/9ZrSV5HZhss), stays
+an ordinary link.
 
 [^test-bed]: If something looks odd on the site, try to reproduce it here first.
 

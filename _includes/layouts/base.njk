@@ -6,7 +6,7 @@
     {% set pageTitle = title or metadata.title %}
     {% set pageDescription = description or metadata.description %}
     {% set pageUrl = metadata.url + page.url %}
-    <title>{{ pageTitle }}</title>
+    <title>{% if title and page.url != "/" %}{{ title }} · {{ metadata.title }}{% else %}{{ pageTitle }}{% endif %}</title>
     <meta name="description" content="{{ pageDescription }}">
     <link rel="canonical" href="{{ pageUrl }}">
 

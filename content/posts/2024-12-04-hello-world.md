@@ -5,11 +5,11 @@ date: 2024-12-04
 ---
 
 Hello. This is a test post. It's also a place to put some test content so we can
-see how it displays as we work on our styling and parsing and all of that.
+see how it displays as we work on our styling and parsing and all of that.[^test-bed]
 
 ## This is an H2
 
-Ideally we'll have a table of contents generated from these.
+Ideally we'll have a table of contents generated from these.[^toc]
 
 ### Here is an H3
 
@@ -40,7 +40,9 @@ Anchor links (On headers of various levels) would be _fantastic_.
 
 Here is a _line_ with some **formatted prose**. Consider some `inlineCode()`.
 Consider [a hyperlink](https://implicitmoon.com). Consider some ~~strikethrough
-text~~. Consider some _**bold and italic**_ text.
+text~~. Consider some _**bold and italic**_ text. Consider a footnote,[^first]
+and then another one right on its heels.[^second] Consider an inline one,
+too.^[This note is written inline, right where it is used.]
 
 > Sometimes people say things. We appreciate the things they say sometimes.
 >
@@ -164,3 +166,14 @@ One of the cool features of Substack is that it offers a really nice embed
 feature where you can just drop a Twitter, YouTube, etc. URL and it builds the
 embed for you. That'd be cool to have here.
 
+[^test-bed]: If something looks odd on the site, try to reproduce it here first.
+
+[^toc]: A table of contents is still on the wish list.
+
+[^first]: Footnotes can hold **formatting**, `inlineCode()` and
+    [links](https://implicitmoon.com).
+
+    They can also run to a second paragraph, if indented by four spaces.
+
+[^second]: This one sits close to the previous note, to check that they stack
+    and don't overlap.

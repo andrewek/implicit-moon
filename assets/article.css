@@ -110,3 +110,27 @@
 
 .article details { border: 1px solid var(--rule); border-radius: 0.375rem; padding: 0.5em 1em; }
 .article summary { cursor: pointer; color: var(--ink); }
+
+/* Footnotes: endnotes by default; assets/footnotes.js adds .margin-notes on
+   wide screens. */
+.article { position: relative; }
+.article .footnote-ref a { padding-inline: 0.15em; text-decoration: none; }
+.article .footnotes-sep { margin-block-end: 1.5em; }
+.article .footnotes { font-size: 0.875em; color: var(--muted); }
+.article .footnote-item { scroll-margin-top: 6rem; }
+.article .footnote-item > * + * { margin-block-start: 0.5em; }
+.article .footnote-item:target { background: var(--mark); color: var(--ink); }
+.article .footnote-backref { margin-inline-start: 0.25em; text-decoration: none; }
+
+@media screen and (min-width: 72rem) {
+  .article.margin-notes { min-height: var(--notes-height); }
+  .article.margin-notes :is(.footnotes-sep, .footnote-backref) { display: none; }
+  .article.margin-notes .footnotes { margin: 0; }
+  .article.margin-notes .footnote-item {
+    position: absolute;
+    left: calc(100% + 2rem);
+    width: min(16rem, (100vw - 100%) / 2 - 3rem);
+    margin: 0;
+    line-height: 1.5;
+  }
+}

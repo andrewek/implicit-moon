@@ -25,6 +25,10 @@ ownHeader: true
   </div>
 </article>
 
+{% if 'class="footnotes"' in content %}
+  <script type="module" src="/footnotes.js"></script>
+{% endif %}
+
 {% set previousPost = collections.posts | getPreviousCollectionItem(page) %}
 {% set nextPost = collections.posts | getNextCollectionItem(page) %}
 

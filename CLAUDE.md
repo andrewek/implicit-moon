@@ -98,6 +98,10 @@ Uses Tailwind CSS 4, configured in CSS (there is no `tailwind.config.js`):
 
 Dark mode follows `prefers-color-scheme`.
 
+Footnotes use `markdown-it-footnote` (`[^1]` or `^[inline]`). On wide screens
+`assets/footnotes.js` moves them into the margin; it only loads on posts that
+have footnotes.
+
 ### Post Structure
 
 Blog posts use frontmatter with:

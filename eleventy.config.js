@@ -1,6 +1,7 @@
 import { DateTime } from "luxon"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
+import footnote from "markdown-it-footnote"
 
 export default async function(eleventyConfig) {
   // Use .eleventyignore in lieu of .gitignore
@@ -8,6 +9,15 @@ export default async function(eleventyConfig) {
 
   // Highlight our syntax please
   eleventyConfig.addPlugin(syntaxHighlight)
+
+  // [^1] footnotes, numbered without the default square brackets
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.use(footnote)
+    md.renderer.rules.footnote_caption = (tokens, idx) =>
+      String(tokens[idx].meta.id + 1)
+  })
+
+  eleventyConfig.addPassthroughCopy({ "./assets/footnotes.js": "footnotes.js" })
 
   // Pass tailwind-generated styles through
   eleventyConfig.addPassthroughCopy({

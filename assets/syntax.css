@@ -1,0 +1,52 @@
+/* Syntax highlighting for the Prism token classes emitted at build time by
+   @11ty/eleventy-plugin-syntaxhighlight. No JS, no CDN. Colours switch with
+   the colour scheme. */
+
+:root {
+  --tok-comment: #576579;
+  --tok-punct: #475569;
+  --tok-tag: #be123c;
+  --tok-number: #b45309;
+  --tok-string: #047857;
+  --tok-operator: #475569;
+  --tok-keyword: #6d28d9;
+  --tok-function: #1d4ed8;
+  --tok-variable: #c2410c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tok-comment: #8696ad;
+    --tok-punct: #a8b5c8;
+    --tok-tag: #fda4af;
+    --tok-number: #fcd34d;
+    --tok-string: #6ee7b7;
+    --tok-operator: #cbd5e1;
+    --tok-keyword: #c4b5fd;
+    --tok-function: #93c5fd;
+    --tok-variable: #fdba74;
+  }
+}
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata
+  { color: var(--tok-comment); font-style: italic; }
+.token.punctuation, .token.delimiter, .token.namespace
+  { color: var(--tok-punct); }
+.token.property, .token.tag, .token.constant, .token.symbol, .token.deleted
+  { color: var(--tok-tag); }
+.token.boolean, .token.number
+  { color: var(--tok-number); }
+.token.selector, .token.attr-name, .token.string, .token.char,
+.token.builtin, .token.inserted, .token.attr-value, .token.code-language
+  { color: var(--tok-string); }
+.token.operator, .token.entity, .token.url
+  { color: var(--tok-operator); }
+.token.atrule, .token.keyword
+  { color: var(--tok-keyword); }
+.token.function, .token.class-name, .token.title
+  { color: var(--tok-function); }
+.token.regex, .token.important, .token.variable
+  { color: var(--tok-variable); }
+.token.important, .token.bold, .token.title { font-weight: 600; }
+.token.italic { font-style: italic; }
+.token.entity { cursor: help; }

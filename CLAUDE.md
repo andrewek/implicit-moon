@@ -114,6 +114,7 @@ date: YYYY-MM-DD
 tags:
   - Eleventy
   - Other tags
+toc: true    # optional: show a table of contents (off by default)
 ---
 ```
 

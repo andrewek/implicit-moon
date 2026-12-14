@@ -2,6 +2,7 @@ import { DateTime } from "luxon"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
 import footnote from "markdown-it-footnote"
+import anchor from "markdown-it-anchor"
 import { feedPlugin } from "@11ty/eleventy-plugin-rss"
 import metadata from "./_data/metadata.js"
 
@@ -32,6 +33,31 @@ export default async function(eleventyConfig) {
     md.renderer.rules.footnote_caption = (tokens, idx) =>
       String(tokens[idx].meta.id + 1)
   })
+
+  // Give h2-h4 an id and a small "#" link to it
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.use(anchor, {
+      level: [2, 3, 4],
+      slugify: eleventyConfig.getFilter("slugify"),
+      permalink: anchor.permalink.linkInsideHeader({
+        class: "heading-anchor",
+        symbol: "#",
+        renderAttrs: () => ({ "aria-label": "Link to this section" }),
+      }),
+    })
+  })
+
+  // [{ level, id, html }] for the h2s and h3s, for a table of contents
+  eleventyConfig.addFilter("headings", (content = "") =>
+    [...content.matchAll(/<h([23]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)]
+      .map(([, level, id, inner]) => ({
+        level: Number(level),
+        id,
+        html: inner
+          .replace(/<a class="heading-anchor"[\s\S]*?<\/a>/, "")
+          .replace(/<[^>]+>/g, "")
+          .trim(),
+      })))
 
   eleventyConfig.addPassthroughCopy({ "./assets/footnotes.js": "footnotes.js" })
 

@@ -18,6 +18,8 @@ Categorical, my dear Watson
 
 ---
 ## The Describing/Doing Conflation
+
+It seems like they know this, so why don't they know it?
 ---
 
 ---
@@ -55,15 +57,7 @@ Plus a nicer layout
 ---
 
 ---
-## Eleventy Navigation for Nav Bar
----
-
----
 ## Paginating Our Posts
----
-
----
-## One Page Per Interesting Tag
 ---
 
 ---
@@ -71,17 +65,7 @@ Plus a nicer layout
 ---
 
 ---
-## Share Buttons
----
-
----
 ## Eleventy Site Analytics with Umami
----
-
----
-## Getting Some Social Media (etc.) Links onto Our Eleventy Site
-
-In case you nerds want to find me on LinkedIn or something. Define links in site data, create SVG icons, iterate through links to render with correct icon, all in a screen-readable way. Pattern of "We have some data: let's make content based on it" is broadly applicable.
 ---
 
 ---
@@ -102,10 +86,6 @@ Automated script that runs on-demand and/or as part of CI process to check for:
 
 ---
 ## Dependabot on GitHub
----
-
----
-## A Contact Form with Eleventy and Netlify
 ---
 
 ---
@@ -142,10 +122,4 @@ Order of Operations:
 3. Style it all with Tailwind
 4. Make the table of contents optional on a per-post basis
 5. Exclude certain headings from the table of contents
----
-
----
-## The Describing/Doing Conflation
-
-It seems like they know this, so why don't they know it?
 ---

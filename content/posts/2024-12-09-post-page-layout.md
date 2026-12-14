@@ -2,6 +2,7 @@
 title: "Eleventy: Post Page Layout"
 description: "Let's make our posts look nicer"
 date: 2024-12-09
+toc: true
 tags:
   - Eleventy
 ---

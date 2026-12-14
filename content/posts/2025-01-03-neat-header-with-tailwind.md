@@ -2,6 +2,7 @@
 title: "Eleventy: Site Header Section"
 description: "I need a hero"
 date: 2025-01-03
+toc: true
 tags:
   - Eleventy
 ---

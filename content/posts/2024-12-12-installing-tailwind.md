@@ -2,6 +2,7 @@
 title: "Eleventy: Installing Tailwind"
 description: "Let's make our posts look nicer yet!"
 date: 2024-12-12
+toc: true
 tags:
   - Eleventy
 ---

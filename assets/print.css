@@ -29,7 +29,8 @@
     --tok-variable: #9a3412;
   }
 
-  .site-header, .sky, .post-nav, .footnote-backref { display: none; }
+  .site-header, .sky, .post-nav, .footnote-backref,
+  .heading-anchor { display: none !important; }
 
   /* The screen layout is a full-height flex column, which paginates badly */
   body > div { display: block; min-height: 0; }

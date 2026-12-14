@@ -114,6 +114,19 @@
 /* Footnotes: endnotes by default; assets/footnotes.js adds .margin-notes on
    wide screens. */
 .article { position: relative; }
+/* Heading links: faint "#" that appears on hover or keyboard focus */
+.article :is(h2, h3, h4) { scroll-margin-top: 5rem; }
+.article .heading-anchor {
+  margin-inline-start: 0.35em;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+.article :is(h2, h3, h4):hover .heading-anchor,
+.article .heading-anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .article .heading-anchor { opacity: 0.4; } }
+
 .article .footnote-ref a { padding-inline: 0.15em; text-decoration: none; }
 .article .footnotes-sep { margin-block-end: 1.5em; }
 .article .footnotes { font-size: 0.875em; color: var(--muted); }

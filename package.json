@@ -19,6 +19,7 @@
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
     "@tailwindcss/cli": "^4.3.5",
     "luxon": "^3.5.0",
+    "markdown-it-anchor": "^10.1.0",
     "markdown-it-footnote": "^4.0.0",
     "tailwindcss": "^4.3.5"
   },

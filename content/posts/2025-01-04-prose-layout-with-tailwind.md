@@ -2,6 +2,7 @@
 title: "Eleventy: Prose Layout for Content"
 description: "All about typography .... except not?"
 date: 2025-01-04
+toc: true
 tags:
   - Eleventy
 ---

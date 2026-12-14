@@ -2,6 +2,7 @@
 title: "Eleventy: Zero to Hello World"
 description: "Zero to Hello World"
 date: 2024-12-06
+toc: true
 tags:
   - Eleventy
 ---

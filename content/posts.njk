@@ -1,6 +1,13 @@
 ---
 title: Posts
 description: All the Posts Worth Posting
+pagination:
+  data: collections.posts
+  size: 10
+  reverse: true
+  alias: pagePosts
+  addAllPagesToCollections: true
+permalink: "/posts/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 ownHeader: true
 ---
 {% from "partials/post-meta.njk" import postSummary %}
@@ -11,7 +18,8 @@ ownHeader: true
   <p class="mt-3 text-sm"><a class="quiet-link" href="/tags/">Browse by tag →</a></p>
 </header>
 
-{% for group in collections.posts | byYear %}
+{# byYear expects oldest first, and pagination hands us newest first #}
+{% for group in pagePosts | reverse | byYear %}
   <section aria-labelledby="y{{ group.year }}" class="mb-12">
     <h2 id="y{{ group.year }}" class="section-label">{{ group.year }}</h2>
     <ul class="post-list">
@@ -19,3 +27,19 @@ ownHeader: true
     </ul>
   </section>
 {% endfor %}
+
+{% if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Pages of posts">
+    <span>
+      {% if pagination.href.previous %}
+        <a class="quiet-link" href="{{ pagination.href.previous }}">← Newer</a>
+      {% endif %}
+    </span>
+    <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+    <span>
+      {% if pagination.href.next %}
+        <a class="quiet-link" href="{{ pagination.href.next }}">Older →</a>
+      {% endif %}
+    </span>
+  </nav>
+{% endif %}

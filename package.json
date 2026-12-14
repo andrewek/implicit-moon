@@ -21,6 +21,7 @@
     "@mathjax/src": "^4",
     "@mdit/plugin-tex": "^1",
     "@tailwindcss/cli": "^4.3.5",
+    "charts.css": "^1.2",
     "luxon": "^3.5.0",
     "markdown-it-anchor": "^10.1.0",
     "markdown-it-footnote": "^4.0.0",

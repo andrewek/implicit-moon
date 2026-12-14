@@ -3,6 +3,7 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
 import { mermaidPlugin } from "./lib/mermaid.js"
 import { mathPlugin } from "./lib/math.js"
+import { chartsPlugin } from "./lib/charts.js"
 import footnote from "markdown-it-footnote"
 import anchor from "markdown-it-anchor"
 import { feedPlugin } from "@11ty/eleventy-plugin-rss"
@@ -33,6 +34,9 @@ export default async function(eleventyConfig) {
   eleventyConfig.addPlugin(mermaidPlugin)
 
   eleventyConfig.addPlugin(mathPlugin)
+
+  // <!-- chart: column --> above a table; see lib/charts.js
+  eleventyConfig.addPlugin(chartsPlugin)
 
   // [^1] footnotes, numbered without the default square brackets
   eleventyConfig.amendLibrary("md", (md) => {
@@ -94,7 +98,7 @@ export default async function(eleventyConfig) {
 
   // Rough estimate from the rendered HTML, at 225 words per minute
   eleventyConfig.addFilter("readingTime", (html = "") => {
-    const words = html.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean)
+    const words = html.replace(/<table class="charts-css[\s\S]*?<\/table>/g, " ").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean)
     return `${Math.max(1, Math.round(words.length / 225))} min read`
   })
 

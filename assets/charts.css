@@ -1,0 +1,73 @@
+/* Our colours and layout on top of Charts.css. Loaded only by posts with charts. */
+
+.chart {
+  --series-1: #2563eb; --series-2: #9333ea; --series-3: #b45309; --series-4: #0f766e;
+  --plot-height: 16rem;
+  --labels: 2.25rem;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .chart { --series-1: #60a5fa; --series-2: #c084fc; --series-3: #fbbf24; --series-4: #2dd4bf; }
+}
+
+/* Charts.css sets --color-N on itself, so the legend has to be told here */
+.chart .charts-css {
+  --color-1: var(--series-1); --color-2: var(--series-2);
+  --color-3: var(--series-3); --color-4: var(--series-4);
+}
+
+.chart .chart-visual { display: block !important; margin-block-end: 1rem; }
+.chart .chart-title { text-align: center; font-size: 0.875em; color: var(--muted); }
+.chart .legend {
+  justify-content: center; border: 0; padding: 0; margin: 0 0 1rem;
+  font-size: 0.875em; color: var(--muted);
+}
+
+.chart .charts-css {
+  --primary-axis-color: var(--muted);
+  --secondary-axes-color: var(--rule);
+  width: 100%; max-width: none; margin: 0;
+  font-size: 0.8125rem; color: var(--muted);
+}
+/* Undo the article table styles that Charts.css doesn't set itself */
+:where(.chart .charts-css) :where(th, td) { border: 0; padding: 0; }
+:where(.chart .charts-css) th { font-weight: 400; color: var(--muted); }
+
+.chart .chart-ticks {
+  display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0;
+  font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.chart .chart-ticks li { margin: 0; }
+
+/* Columns: value labels down the left, names underneath */
+.chart-column .chart-plot { display: flex; gap: 0.5rem; }
+.chart-column .chart-ticks {
+  flex-direction: column; line-height: 0; text-align: end;
+  height: calc(var(--plot-height) - var(--labels)); /* the plot, less the names */
+}
+.chart-column .charts-css.column { --labels-size: var(--labels); }
+.chart-column .charts-css.column tbody { height: var(--plot-height); aspect-ratio: auto; }
+
+/* Bars: names down the left, value labels underneath */
+.chart-bar .chart-plot { display: flex; flex-direction: column-reverse; gap: 0.25rem; }
+.chart-bar .charts-css.bar { --labels-size: 6.5rem; }
+.chart-bar .charts-css.bar tbody { height: calc(var(--rows) * 2.75rem); aspect-ratio: auto; }
+.chart-bar .chart-ticks { margin-inline-start: 6.5rem; }
+.chart-bar .chart-ticks li { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+/* Browsers drop background colours on paper unless asked not to */
+.chart * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.chart .charts-css.legend li::before { border-width: 0; }
+
+/* Room for the last axis label, which is centred on the edge of the plot */
+.chart-bar .chart-plot { padding-inline-end: 0.75rem; }
+
+/* On paper: keep a chart in one piece and print its numbers, since nobody can
+   click "Show data" there. */
+@media print {
+  .chart .chart-visual { break-inside: avoid; }
+  .chart details { border: 0; padding: 0; }
+  .chart summary { display: none; }
+  .chart details::details-content { content-visibility: visible; display: block; }
+}

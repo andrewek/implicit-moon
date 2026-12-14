@@ -159,26 +159,34 @@ It'd be cool to render tables.
 
 ### What about a chart?
 
-It'd be cool if this rendered as an actual chart. Imagine if this is smacks per
-month (from the above cats):
+Here are smacks per month, from the above cats:
 
-| Month     | Boomerang | Tony | Chief |
-|-----------|-----------|------|-------|
-| January   | 0         | 1    | 25    |
-| February  | 0         | 2    | 27    |
-| March     | 0         | 1    | 21    |
-| April     | 0         | 1    | 24    |
-| May       | 0         | 3    | 22    |
-| June      | 0         | 1    | 31    |
-| July      | 0         | 3    | 19    |
-| August    | 0         | 1    | 25    |
-| September | 0         | 1    | 26    |
-| October   | 0         | 2    | 29    |
-| November  | 0         | 1    | 22    |
-| December  | 0         | 1    | 35    |
+<!-- chart: column -->
+| Month | Boomerang | Tony | Chief |
+|-------|-----------|------|-------|
+| Jan   | 8         | 5    | 25    |
+| Feb   | 11        | 4    | 27    |
+| Mar   | 9         | 7    | 21    |
+| Apr   | 14        | 6    | 24    |
+| May   | 16        | 9    | 22    |
+| Jun   | 19        | 8    | 31    |
+| Jul   | 22        | 11   | 19    |
+| Aug   | 18        | 10   | 25    |
+| Sep   | 15        | 7    | 26    |
+| Oct   | 13        | 6    | 29    |
+| Nov   | 12        | 5    | 22    |
+| Dec   | 17        | 4    | 35    |
 
-Something like [Chart.css](https://chartscss.org/) should help us here... IF WE
-DARE.
+And sideways, as a bar chart:
+
+<!-- chart: bar -->
+| Cat       | Naps per day |
+|-----------|--------------|
+| Chief     | 4            |
+| Boomerang | 7            |
+| Tony      | 11           |
+
+These are drawn with [Charts.css](https://chartscss.org/). WE DARED.
 
 ## Media Embeds?
 

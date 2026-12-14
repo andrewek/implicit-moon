@@ -46,6 +46,23 @@ commit and no script for readers. A typo in the TeX fails the build.
 Posts are processed by Nunjucks first, so if your TeX contains `{{`, `{%` or
 `{#`, wrap it in `{% raw %}` and `{% endraw %}`.
 
+## Charts
+
+Put `<!-- chart: column -->` or `<!-- chart: bar -->` directly above an ordinary
+Markdown table:
+
+```markdown
+<!-- chart: column -->
+| Month | Chief | Tony |
+|-------|-------|------|
+| Jan   | 25    | 5    |
+| Feb   | 27    | 4    |
+```
+
+The first column is the labels; each other column (up to four) is a series of
+numbers, 0 or more. Keep labels short so they fit on a phone. The table stays
+available under "Show data", and the build fails if a chart can't be drawn.
+
 ## Accessibility Audit
 
 With the dev server running (`yarn start`), run this in another terminal:

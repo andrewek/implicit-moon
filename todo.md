@@ -24,7 +24,7 @@ Not committed to yet. The Hello, World post has test content for most of these.
 - [x] Render Mermaid diagrams
 - [x] Render math with MathJax
 - [ ] Embed YouTube videos nicely
-- [ ] Render charts from data
+- [x] Render charts from data
 - [ ] GitHub-flavored Markdown, such as task list checkboxes. Emoji or icons
   may be enough, or skip it altogether.
 - [ ] Embed images using Cloudinary (there's already an account)

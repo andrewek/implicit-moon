@@ -128,6 +128,10 @@ Math is `$inline$` or `$$display$$` TeX, typeset to SVG at build time by
 `lib/math.js`. A TeX error fails the build. Posts pass through Nunjucks first, so
 TeX containing `{{`, `{%` or `{#` needs a `{% raw %}` block around it.
 
+A `<!-- chart: column -->` or `<!-- chart: bar -->` comment above a Markdown
+table draws it with Charts.css (`lib/charts.js`, themed in `assets/charts.css`).
+Those two stylesheets load only on posts with a chart.
+
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
 anchors, reading time and the publish-date moon phase are all generated
 automatically.

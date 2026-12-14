@@ -29,6 +29,10 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="{{ metadata.title }}" href="/feed.xml">
     <link href="/style.css" rel="stylesheet" />
+    {% if content and 'class="charts-css' in content %}
+      <link href="/charts.css" rel="stylesheet" />
+      <link href="/chart-theme.css" rel="stylesheet" />
+    {% endif %}
   </head>
 
   <body class="bg-page text-ink font-sans antialiased">

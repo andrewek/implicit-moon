@@ -1,6 +1,5 @@
 ---
 title: "Eleventy: Setting a Default Layout (and Other Default Attributes) with Data"
-description: "Something something don't repeat yourself something something"
 date: 2025-01-09
 tags:
   - Eleventy

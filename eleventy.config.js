@@ -1,5 +1,6 @@
 import { DateTime } from "luxon"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
+import { moonSvg } from "./lib/moon.js"
 
 export default async function(eleventyConfig) {
   // Use .eleventyignore in lieu of .gitignore
@@ -21,6 +22,29 @@ export default async function(eleventyConfig) {
   eleventyConfig.addFilter("machineDate", (dateObj) => {
     return DateTime.fromJSDate(dateObj, {zone: "utc"}).toISODate()
   });
+
+  eleventyConfig.addFilter("moonPhase", moonSvg)
+
+  // Rough estimate from the rendered HTML, at 225 words per minute
+  eleventyConfig.addFilter("readingTime", (html = "") => {
+    const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean)
+    return `${Math.max(1, Math.round(words.length / 225))} min read`
+  })
+
+  // Drop the "posts" tag we add to everything; it isn't interesting to readers
+  eleventyConfig.addFilter("topicTags", (tags = []) =>
+    tags.filter((tag) => tag !== "posts"))
+
+  // [{ year, posts }], newest first
+  eleventyConfig.addFilter("byYear", (posts = []) => {
+    const years = new Map()
+    for (const post of [...posts].reverse()) {
+      const year = post.date.getUTCFullYear()
+      if (!years.has(year)) years.set(year, [])
+      years.get(year).push(post)
+    }
+    return [...years].map(([year, posts]) => ({ year, posts }))
+  })
 };
 
 export const config = {

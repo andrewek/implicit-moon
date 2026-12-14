@@ -14,6 +14,10 @@
   --code-bg: #f1f5f9;     /* slate-100 */
   --code-ink: #1e293b;
   --mark: #fef3c7;
+  --sky-mid: #dbe2f7;     /* dusk */
+  --sky-deep: #919dd0;
+  --sky-ink: #1e293b;
+  --star: transparent;   /* no stars in daylight */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +32,10 @@
     --code-bg: #0b1220;
     --code-ink: #e2e8f0;
     --mark: #422006;
+    --sky-mid: #0b1028;   /* night */
+    --sky-deep: #04061a;
+    --sky-ink: #a5b4cb;
+    --star: #e2e8f0;
   }
 }
 

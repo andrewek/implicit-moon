@@ -37,7 +37,7 @@ article](/posts/2024-12-06-initial-eleventy-site/))
 
 We want something that looks like this:
 
-<div class="not-prose">
+<div>
   <div class="px-6 py-12">
     <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
       <h3 class="text-wrap text-4xl sm:text-6xl/tight font-bold tracking-tight
@@ -78,7 +78,7 @@ yet, but it should be readable enough.
 
 Perhaps this is an example:
 
-<div class="not-prose">
+<div>
   <div class="px-6 py-12">
     <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
       <h3 class="text-4xl sm:text-6xl font-bold tracking-tight text-gray-900
@@ -125,7 +125,7 @@ Now our hero should look like this:
 
 Or, in action, like this:
 
-<div class="not-prose">
+<div>
   <div class="px-6 py-12">
     <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
       <h3 class="text-wrap text-4xl sm:text-6xl font-bold tracking-tight
@@ -150,7 +150,7 @@ Create a post with a title like "I think I am really going to eat more
 yogurt?" (it needs a "y" and/or "g" on the last line, and preferably also on the
 line above).
 
-<div class="not-prose">
+<div>
   <div class="px-6 py-12">
     <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
       <h3 class="text-wrap text-4xl sm:text-6xl font-bold tracking-tight
@@ -210,7 +210,7 @@ Now what we should have is this:
   </div>
 ```
 
-<div class="not-prose">
+<div>
   <div class="px-6 py-12">
     <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
       <h3 class="text-wrap text-4xl sm:text-6xl/tight font-bold tracking-tight

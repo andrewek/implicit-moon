@@ -18,7 +18,7 @@ Plugin](https://www.npmjs.com/package/eleventy-plugin-footnotes).
 1. Install the plugin
 1. Write some footnotes
 1. Get them rendering appropriately
-1. Making them play nice with `prose`?
+1. Making them play nice with our article styles (`assets/article.css`)?
 
 ## Install the Plugin
 

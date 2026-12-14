@@ -1,12 +1,20 @@
 ---
 title: Posts
 description: All the Posts Worth Posting
+ownHeader: true
 ---
+{% from "partials/post-meta.njk" import postSummary %}
 
-<ul>
-  {%- for post in collections.posts | reverse -%}
-    <li>
-      <a href="{{post.url}}">{{post.data.title}}</a>
-    </li>
-  {%- endfor -%}
-</ul>
+<header class="py-8 sm:py-12">
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="mt-2 text-muted">{{ description }}</p>
+</header>
+
+{% for group in collections.posts | byYear %}
+  <section aria-labelledby="y{{ group.year }}" class="mb-12">
+    <h2 id="y{{ group.year }}" class="section-label">{{ group.year }}</h2>
+    <ul class="post-list">
+      {% for post in group.posts %}{{ postSummary(post) }}{% endfor %}
+    </ul>
+  </section>
+{% endfor %}

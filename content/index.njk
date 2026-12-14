@@ -1,6 +1,27 @@
 ---
+ownHeader: true
 ---
+{% from "partials/post-meta.njk" import postSummary %}
 
-<h2>Hiiiii</h2>
+<header class="py-10 sm:py-16">
+  <h1 class="text-4xl sm:text-5xl font-bold tracking-tight
+             bg-clip-text text-transparent bg-linear-to-r from-blue-600
+             to-purple-600 dark:from-blue-400 dark:to-purple-400 pb-1">
+    {{ metadata.title }}
+  </h1>
+  <p class="mt-5 text-lg/8 text-ink-soft text-pretty">
+    Hello, I'm Andrew. This is a quiet place for writing about building
+    software, and whatever else seems worth setting down. Lately that has
+    mostly meant putting this very site together, one small step at a time.
+  </p>
+</header>
 
-<p>This is a first site</p>
+<section aria-labelledby="recent">
+  <h2 id="recent" class="section-label">Recently</h2>
+  <ul class="post-list">
+    {% for post in collections.posts | reverse %}
+      {% if loop.index <= 3 %}{{ postSummary(post) }}{% endif %}
+    {% endfor %}
+  </ul>
+  <p class="mt-8"><a class="quiet-link" href="/posts/">All posts →</a></p>
+</section>

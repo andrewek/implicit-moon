@@ -1,0 +1,99 @@
+/* Site chrome: the shared column, titles, post lists and the footer sky. */
+
+.column {
+  width: min(100% - 2.5rem, 42rem);
+  margin-inline: auto;
+}
+
+/* Page content (and its links) sits above the sky where the two overlap. */
+main.column { position: relative; z-index: 1; }
+
+.page-title {
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-label {
+  margin-block-end: 1.25rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--rule);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.post-list > li + li { margin-block-start: 2rem; }
+.post-list h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.3; }
+.post-list h3 a:hover { color: var(--accent); }
+.post-list p { margin-block-start: 0.35rem; color: var(--ink-soft); text-wrap: pretty; }
+.post-list .post-meta { margin-block-start: 0.4rem; color: var(--muted); }
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.moon { width: 0.9em; height: 0.9em; flex: none; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.75rem; }
+.tags li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.quiet-link { color: var(--accent); }
+.quiet-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.post-nav { margin-block-start: 6rem; }
+
+/* The footer: the page slowly gives way to the night sky. */
+.sky {
+  position: relative;
+  isolation: isolate;
+  /* Start the fade behind the end of the page, keeping the footer text close */
+  margin-block-start: -7.75rem;
+  padding-block: 11.75rem 2rem;
+  color: var(--sky-ink);
+  background: linear-gradient(to bottom, var(--page), var(--sky-mid) 55%, var(--sky-deep));
+}
+
+/* Stars: a few tiny gradients tiled, fading in from the top. No images. */
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1.7px 1.7px at 23px 41px,   var(--star) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 97px 157px,  var(--star) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 171px 88px,  var(--star) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 233px 193px, var(--star) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 301px 27px,  var(--star) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 353px 131px, var(--star) 50%, transparent 100%),
+    radial-gradient(2px 2px at 139px 229px, var(--star) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 59px 113px,  var(--star) 50%, transparent 100%);
+  background-size: 331px 233px;
+  mask-image: linear-gradient(to bottom, transparent 10%, black 75%);
+}
+
+/* Translucent header. The tint and blur live on a layer that reaches a little
+   below the header and fades out, so there's no hard bottom edge. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -0.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--page) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}

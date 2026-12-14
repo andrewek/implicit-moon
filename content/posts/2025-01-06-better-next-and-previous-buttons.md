@@ -41,7 +41,7 @@ But we would like a little more style, I think.
 
 What I think we want is something closer to this:
 
-<div class="not-prose">
+<div>
   <div class="flex items-center justify-between">
     <div class="flex w-0 flex-1">
       <a href="#" class="inline-flex items-center pr-1 pt-4 text-sm
@@ -84,11 +84,9 @@ Cool, right? Some possibly interesting things to notice:
    the `sr-only` class.
 
 The most important part is that it can handle both very short and very long
-titles without breaking. Just like with our [typography adventures with the
-`prose` plugin](/posts/2025-01-04-prose-layout-with-tailwind/), we are in a
-situation where we can't necessarily control all of the titles that come in (we
-_can_, but I don't want to have to hand-check each one to see if it breaks the
-layout).
+titles without breaking. We are in a situation where we can't necessarily
+control all of the titles that come in (we _can_, but I don't want to have to
+hand-check each one to see if it breaks the layout).
 
 Rather than constrain our titles because of our layout, we make our layout able
 to handle whatever we throw at it.
@@ -96,7 +94,7 @@ to handle whatever we throw at it.
 Let's also check to see what it looks like if we have just a "previous" page (no
 "next" ... perhaps we're at the most recent post?):
 
-<div class="not-prose">
+<div>
   <div class="flex items-center justify-between">
     <div class="flex w-0 flex-1">
       <a href="#" class="inline-flex items-center pr-1 pt-4 text-sm
@@ -117,13 +115,13 @@ That works!
 
 Now how about no "previous" link but definitely a "next":
 
-<div class="not-prose">
+<div>
   <div class="flex items-center justify-between">
 
     <div class="flex w-0 flex-1 justify-end">
       <a href="#" class="inline-flex items-center pr-1 pt-4 text-sm
                          text-gray-500 dark:text-gray-50 hover:underline">
-        <span class="sr-only>Next Post: </span>
+        <span class="sr-only">Next Post: </span>
         <span class="max-w-72 w-full">
           My Other Cool Post with an Incredibly Long Title and More Title After
           That and Even More Title After That

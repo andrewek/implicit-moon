@@ -1,25 +1,39 @@
 ---
 layout: "layouts/base.njk"
+ownHeader: true
 ---
 
-<time datetime="{{ page.date | machineDate }}">
-  {{ page.date | humanizedDate }}
-</time>
+{% from "partials/post-meta.njk" import postMeta %}
 
 <article>
-  {{content | safe}}
+  <header class="py-8 sm:py-12">
+    <h1 class="page-title">{{ title }}</h1>
+    {% if description %}
+      <p class="mt-3 text-lg text-muted text-pretty">{{ description }}</p>
+    {% endif %}
+    <div class="mt-4">{{ postMeta(page.date, content) }}</div>
+    {% set topics = tags | topicTags %}
+    {% if topics.length %}
+      <ul class="tags" aria-label="Tags">
+        {% for tag in topics %}<li>{{ tag }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+
+  <div class="article">
+    {{ content | safe }}
+  </div>
 </article>
 
 {% set previousPost = collections.posts | getPreviousCollectionItem(page) %}
 {% set nextPost = collections.posts | getNextCollectionItem(page) %}
 
-<div class="flex items-center justify-between">
+<nav class="post-nav flex items-center justify-between" aria-label="More posts">
   {% if previousPost %}
     <div class="flex w-0 flex-1">
       <a href="{{previousPost.url}}"
-         class="inline-flex items-center pr-1 pt-4 text-sm text-gray-500
-                dark:text-gray-50 hover:underline">
-        <svg class="mr-3 size-5 text-gray-500" viewBox="0 0 20 20"
+         class="inline-flex items-center pr-1 pt-4 text-sm text-muted hover:underline">
+        <svg class="mr-3 size-5 shrink-0" viewBox="0 0 20 20"
           fill="currentColor" aria-hidden="true" data-slot="icon">
           <path fill-rule="evenodd" d="M18 10a.75.75 0 0 1-.75.75H4.66l2.1
           1.95a.75.75 0 1 1-1.02 1.1l-3.5-3.25a.75.75 0 0 1
@@ -35,13 +49,12 @@ layout: "layouts/base.njk"
   {% if nextPost %}
     <div class="flex w-0 flex-1 justify-end">
       <a href="{{nextPost.url}}"
-         class="inline-flex items-center pr-1 pt-4 text-sm text-gray-500
-                dark:text-gray-50 hover:underline">
+         class="inline-flex items-center pr-1 pt-4 text-sm text-muted hover:underline">
         <span class="sr-only">Next Post: </span>
-        <span class="max-w-72 w-full">
+        <span class="max-w-72 w-full text-right">
           {{nextPost.data.title}}
         </span>
-        <svg class="ml-3 size-5 text-gray-500" viewBox="0 0 20 20"
+        <svg class="ml-3 size-5 shrink-0" viewBox="0 0 20 20"
              fill="currentColor" aria-hidden="true" data-slot="icon">
           <path fill-rule="evenodd" d="M2 10a.75.75 0 0 1
           .75-.75h12.59l-2.1-1.95a.75.75 0 1 1 1.02-1.1l3.5 3.25a.75.75 0 0 1 0
@@ -51,4 +64,4 @@ layout: "layouts/base.njk"
       </a>
     </div>
   {% endif %}
-</div>
+</nav>

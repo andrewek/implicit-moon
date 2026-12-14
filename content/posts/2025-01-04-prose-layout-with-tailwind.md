@@ -6,6 +6,10 @@ tags:
   - Eleventy
 ---
 
+> **Update, December 2026:** I've since replaced the prose plugin with a small
+> hand-written stylesheet. I'm leaving this post as a record of how we set the
+> plugin up, but it no longer describes how this site is styled.
+
 {% raw %}
 
 Now that we've got a base layout, we need to handle the problem of our prose

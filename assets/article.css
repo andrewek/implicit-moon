@@ -14,30 +14,30 @@
 }
 
 /* Vertical rhythm: space between siblings, not on every element. */
-.article > * + *,
-.article article > * + * { margin-block-start: 1.25em; }
+.article > * + * { margin-block-start: 1.25em; }
 
 .article p { text-wrap: pretty; }
 
-.article h2, .article h3, .article h4 {
+/* Markdown never adds classes, so :not([class]) leaves hand-styled HTML
+   (live demos in posts) to its own utility classes. */
+.article :is(h2, h3, h4):not([class]) {
   color: var(--ink);
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  text-wrap: balance;
 }
-.article h2 { font-size: 1.5em;  margin-block-start: 2.25em; }
-.article h3 { font-size: 1.2em;  margin-block-start: 1.9em; }
-.article h4 { font-size: 1em;    margin-block-start: 1.6em; }
+.article h2:not([class]) { font-size: 1.5em;  margin-block-start: 2.25em; }
+.article h3:not([class]) { font-size: 1.2em;  margin-block-start: 1.9em; }
+.article h4:not([class]) { font-size: 1em;    margin-block-start: 1.6em; }
 .article :is(h2, h3, h4) + * { margin-block-start: 0.6em; }
 
-.article a {
+.article a:not([class]) {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.article a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+.article a:not([class]):hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 
 .article strong { color: var(--ink); font-weight: 650; }
 

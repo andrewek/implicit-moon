@@ -71,7 +71,7 @@ _data/
 └── metadata.js               # Site metadata (title, URL, author info)
 
 assets/
-├── base.css                  # Tailwind directives
+├── base.css                  # Tailwind entry point (imports the other CSS files)
 └── out.css                   # Generated Tailwind output (gitignored)
 ```
 
@@ -89,12 +89,14 @@ All markdown files in `content/posts/` automatically:
 
 ### Styling
 
-Uses Tailwind CSS with:
-- Typography plugin (`@tailwindcss/typography`) for prose styling
-- Dark mode support via `dark:` variant classes
-- Content scanning from `content/**/*.{njk,md}` and `_includes/**/*.njk`
+Uses Tailwind CSS 4, configured in CSS (there is no `tailwind.config.js`):
+- `assets/base.css`: entry point and content sources
+- `assets/tokens.css`: light/dark colour variables and font stacks
+- `assets/article.css`: hand-written article typography, scoped to `.article`
+- `assets/syntax.css`: Prism syntax highlighting colours
+- `assets/site.css`: header, titles, post lists and footer
 
-The base layout applies Tailwind prose classes to the main content area and includes dark mode styling throughout.
+Dark mode follows `prefers-color-scheme`.
 
 ### Post Structure
 

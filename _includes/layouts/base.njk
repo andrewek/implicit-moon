@@ -9,51 +9,35 @@
   </head>
 
   <body class="bg-page text-ink font-sans antialiased">
-    <div class="flex flex-col px-4 w-full min-h-screen h-full">
+    <div class="flex flex-col min-h-screen">
 
-      <header class="sticky top-0 bg-page/70
-                     backdrop-blur-sm z-50">
-        <nav class="mx-auto flex max-w-3xl sm:max-w-5xl items-center p-6
-                    lg:px-8" aria-label="global">
-          <div class="flex flex-1 text-md font-semibold text-gray-900
-                      dark:text-white">
-            <a href="/" class="-m-1.5 p-1.5">
-              {{metadata.title}}
-            </a>
+      <header class="site-header sticky top-0 z-50">
+        <nav class="column flex items-center py-5" aria-label="Main">
+          <div class="flex flex-1 font-semibold">
+            <a href="/" class="-m-1.5 p-1.5">{{ metadata.title }}</a>
           </div>
-          <div class="flex gap-x-4 sm:gap-x-12">
-            <a class="text-sm/6 text-gray-900 dark:text-white hover:underline"
-               href="/">Home</a>
-            <a class="text-sm/6 text-gray-900 dark:text-white hover:underline"
-               href="/posts">Posts</a>
+          <div class="flex gap-x-5 sm:gap-x-8 text-sm/6">
+            <a class="hover:underline" href="/">Home</a>
+            <a class="hover:underline" href="/posts/">Posts</a>
           </div>
         </nav>
       </header>
 
-      <div class="px-6 py-8 sm:py-12">
-        <div class="mx-auto max-w-lg sm:max-w-2xl text-center">
-          <h1 class="text-wrap text-4xl sm:text-6xl/tight md:text-7xl/tight
-                     font-bold tracking-tight bg-clip-text text-transparent
-                     bg-linear-to-r from-blue-600 dark:from-blue-500
-                     to-purple-600 dark:to-purple-500">
-            {{title or metadata.title}}
-          </h1>
-          <p class="mt-4 sm:mt-6 text-pretty text-md font-medium text-gray-700
-                    dark:text-gray-200 sm:text-xl/8">
-            {{description or metadata.description}}
-          </p>
-        </div>
-      </div>
-
-      <main class="article grow mx-auto w-full max-w-[65ch] p-6">
-        {{ content | safe }}
+      <main class="column grow">
+        {% if ownHeader %}
+          {{ content | safe }}
+        {% else %}
+          <header class="py-8 sm:py-12">
+            <h1 class="page-title">{{ title or metadata.title }}</h1>
+          </header>
+          <div class="article">{{ content | safe }}</div>
+        {% endif %}
       </main>
 
-      <footer class="w-full max-w-5xl mx-auto justify-self-end text-gray-600
-                     dark:text-gray-400">
-        <div class="px-6 py-8 text-sm/6">
-          <p>All content &copy; 2025 {{metadata.author.name}}. All rights
-          reserved.</p>
+      <footer class="sky">
+        <div class="column text-sm/6">
+          <p>All content &copy; 2024&ndash;{{ metadata.year }} {{ metadata.author.name }}.
+          All rights reserved.</p>
         </div>
       </footer>
     </div>

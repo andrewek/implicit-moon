@@ -122,7 +122,7 @@ On pretty much any page you want, add something like this:
 What you should see (before we style) is this, that is, the H4s should be styled
 with the default system fonts and no colors, etc.
 
-<div class="not-prose">
+<div>
 <h4>This is some test text</h4>
 <h4>This is more test text</h4>
 </div>

@@ -117,7 +117,7 @@ Order of Operations:
 1. Install the plugin
 2. Write some footnotes
 3. Get them rendering appropriately
-4. Making them play nice with `prose`?
+4. Making them play nice with our article styles (`assets/article.css`)?
 ---
 
 ---

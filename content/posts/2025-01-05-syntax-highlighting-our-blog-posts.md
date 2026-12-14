@@ -199,9 +199,9 @@ Or if we felt so inclined, we might play with something like the ["copy to
 clipboard" button plugin for
 PrismJS](https://prismjs.com/plugins/copy-to-clipboard/).
 
-I'm not a fan yet of how the diff syntax styles play with Tailwind's typography,
-nor of how line highlighting plays. We'll keep working it, but that's just a
-note I have at this time.
+I'm not a fan yet of how the diff syntax styles look, nor of how line
+highlighting does. We'll keep working it, but that's just a note I have at this
+time.
 
 There are a whole bunch of [official PrismJS
 plugins](https://prismjs.com/#plugins).

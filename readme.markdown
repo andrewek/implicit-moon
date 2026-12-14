@@ -15,6 +15,36 @@ After you install, `yarn start` to run it, then off you go to
 `http://localhost:8080`. `CTRL+C` to stop the server. It should reload any time
 you make a change to the watched files.
 
+## Accessibility Audit
+
+With the dev server running (`yarn start`), run this in another terminal:
+
+```bash
+yarn a11y
+```
+
+It runs [Lighthouse](https://developer.chrome.com/docs/lighthouse)'s
+accessibility checks on every page in the sitemap, in light and dark mode, at
+phone and desktop widths. The results go to `a11y_reports/punch-list.md`, as a
+checklist grouped by problem. The reports are not committed.
+
+You'll need Google Chrome installed. Lighthouse is downloaded through `npx` the
+first time, so that step needs a network connection. A full run takes a few
+minutes.
+
+To audit a different address, pass it along:
+
+```bash
+yarn a11y https://implicitmoon.com
+```
+
+The command exits with `0` if nothing was found, `1` if there are problems to
+fix, and `2` if any run failed, in which case the list is incomplete.
+
+A clean run doesn't mean the site is fully accessible. It's worth also tabbing
+through changed pages with the keyboard, and listening to them with a screen
+reader such as VoiceOver.
+
 ## The Broad Lay of the Land
 
 Main pages all live in `content/`, with blog posts specifically living in

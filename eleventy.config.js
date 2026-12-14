@@ -21,6 +21,8 @@ export default async function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "./assets/favicon.svg": "favicon.svg" })
 
+  eleventyConfig.addPassthroughCopy({ "./assets/og-image.png": "og-image.png" })
+
   // Pass tailwind-generated styles through
   eleventyConfig.addPassthroughCopy({
     "./assets/out.css": "style.css"

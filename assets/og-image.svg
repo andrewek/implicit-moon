@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for og-image.png (link previews). Re-export at 1200x630 after editing. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#04061a"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g fill="#e2e8f0" opacity="0.7">
+    <circle cx="90" cy="520" r="2.5"/><circle cx="210" cy="90" r="2"/><circle cx="330" cy="560" r="1.5"/>
+    <circle cx="470" cy="470" r="2"/><circle cx="590" cy="70" r="1.5"/><circle cx="700" cy="545" r="2.5"/>
+    <circle cx="820" cy="130" r="2"/><circle cx="930" cy="480" r="1.5"/><circle cx="1050" cy="80" r="2.5"/>
+    <circle cx="1110" cy="560" r="2"/><circle cx="1140" cy="300" r="1.5"/><circle cx="60" cy="250" r="1.5"/>
+  </g>
+  <path transform="translate(120 147) scale(5)" fill="url(#moon)" d="M9 2A14 14 0 1 1 9 30A27 27 0 0 0 9 2Z"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="120" y="410" font-size="78" font-weight="700" letter-spacing="-2" fill="#f1f5f9">The Moon is Implicit</text>
+    <text x="122" y="472" font-size="34" fill="#94a3b8">implicitmoon.com</text>
+  </g>
+</svg>

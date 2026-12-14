@@ -2,6 +2,8 @@ import { DateTime } from "luxon"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
 import footnote from "markdown-it-footnote"
+import { feedPlugin } from "@11ty/eleventy-plugin-rss"
+import metadata from "./_data/metadata.js"
 
 export default async function(eleventyConfig) {
   // Use .eleventyignore in lieu of .gitignore
@@ -9,6 +11,20 @@ export default async function(eleventyConfig) {
 
   // Highlight our syntax please
   eleventyConfig.addPlugin(syntaxHighlight)
+
+  // RSS feed of every post, full text, newest first
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "rss",
+    outputPath: "/feed.xml",
+    collection: { name: "posts", limit: 0 },
+    metadata: {
+      language: metadata.language,
+      title: metadata.title,
+      subtitle: metadata.description,
+      base: `${metadata.url}/`,
+      author: { name: metadata.author.name },
+    },
+  })
 
   // [^1] footnotes, numbered without the default square brackets
   eleventyConfig.amendLibrary("md", (md) => {

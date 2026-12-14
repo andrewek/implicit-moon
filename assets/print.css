@@ -1,0 +1,66 @@
+/* Print and save-as-PDF: just the writing, black on white. Imported last and
+   left unlayered so it wins over screen styles. */
+
+@media print {
+  @page { margin: 18mm; }
+
+  /* Light palette even when the reader is in dark mode */
+  :root {
+    color-scheme: light;
+    --page: #fff;
+    --ink: #000;
+    --ink-soft: #111;
+    --muted: #555;
+    --rule: #ccc;
+    --accent: #000;
+    --accent-hover: #000;
+    --code-bg: #fff;
+    --code-ink: #000;
+    --mark: transparent;
+
+    --tok-comment: #555;
+    --tok-punct: #333;
+    --tok-tag: #9f1239;
+    --tok-number: #92400e;
+    --tok-string: #065f46;
+    --tok-operator: #333;
+    --tok-keyword: #5b21b6;
+    --tok-function: #1e40af;
+    --tok-variable: #9a3412;
+  }
+
+  .site-header, .sky, .post-nav, .footnote-backref { display: none; }
+
+  /* The screen layout is a full-height flex column, which paginates badly */
+  body > div { display: block; min-height: 0; }
+  .column { width: 100%; }
+  main header { padding-block: 0 1.5rem; }
+
+  .page-title { font-size: 22pt; }
+  .article { font-size: 11pt; line-height: 1.5; }
+
+  /* Gradient-clipped headings vanish when backgrounds aren't printed */
+  .bg-clip-text { background: none; color: #000; }
+
+  /* Show where links go */
+  .article a[href^="http"]:not([class])::after { content: " (" attr(href) ")"; }
+  .article a[href^="/"]:not([class])::after {
+    content: " (https://implicitmoon.com" attr(href) ")";
+  }
+  .article a::after { font-size: 0.85em; color: var(--muted); overflow-wrap: anywhere; }
+
+  /* Paper can't scroll, so wrap code and tables */
+  .article pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    border: 1px solid var(--rule);
+    font-size: 9pt;
+  }
+  .article table { display: table; width: 100%; overflow: visible; }
+
+  /* Page breaks */
+  h1, h2, h3, h4 { break-after: avoid; }
+  .article p, .article li { orphans: 3; widows: 3; }
+  .article :is(pre, blockquote, img, tr, .footnote-item) { break-inside: avoid; }
+}

@@ -8,3 +8,4 @@
 /* In a layer, so Tailwind utilities used inside posts can override it */
 @import "./article.css" layer(components);
 @import "./site.css";
+@import "./print.css";

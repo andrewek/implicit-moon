@@ -95,6 +95,7 @@ Uses Tailwind CSS 4, configured in CSS (there is no `tailwind.config.js`):
 - `assets/article.css`: hand-written article typography, scoped to `.article`
 - `assets/syntax.css`: Prism syntax highlighting colours
 - `assets/site.css`: header, titles, post lists and footer
+- `assets/print.css`: print and save-as-PDF overrides (imported last)
 
 Dark mode follows `prefers-color-scheme`.
 

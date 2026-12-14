@@ -30,7 +30,8 @@
   }
 
   .site-header, .sky, .post-nav, .footnote-backref,
-  .heading-anchor { display: none !important; }
+  .skip-link { display: none !important; }
+  .heading-anchor::after { display: none; }
 
   /* The screen layout is a full-height flex column, which paginates badly */
   body > div { display: block; min-height: 0; }

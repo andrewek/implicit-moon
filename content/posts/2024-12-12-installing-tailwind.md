@@ -116,22 +116,22 @@ purposes.
 On pretty much any page you want, add something like this:
 
 ```html
-<h4 class="text-red-500 text-xl">This is some test text</h4>
-<h4 class="text-green-600 text-lg">This is more test text</h4>
+<h3 class="text-red-700 text-xl">This is some test text</h3>
+<h3 class="text-green-700 text-lg">This is more test text</h3>
 ```
 
-What you should see (before we style) is this, that is, the H4s should be styled
+What you should see (before we style) is this, that is, the H3s should be styled
 with the default system fonts and no colors, etc.
 
 <div>
-<h4>This is some test text</h4>
-<h4>This is more test text</h4>
+<h3>This is some test text</h3>
+<h3>This is more test text</h3>
 </div>
 
 What it will become after we get Tailwind working is this:
 
-> <h4 class="text-red-500 text-xl">This is some test text</h4>
-> <h4 class="text-green-600 text-lg">This is more test text</h4>
+> <h3 class="text-red-700 dark:text-red-400 text-xl">This is some test text</h3>
+> <h3 class="text-green-700 dark:text-green-400 text-lg">This is more test text</h3>
 
 The top one should be larger than the second one, and should be red (while the
 second one is green). We should also see that they're no longer in the system
@@ -323,14 +323,14 @@ commit](https://github.com/andrewek/implicit-moon/commit/66fe5963912ebb6c174c27b
 If you check out the generated CSS file (in `_site/style.css`), you'll see:
 
 ```css
-.text-green-600 {
+.text-green-700 {
   --tw-text-opacity: 1;
-  color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
 }
 
-.text-red-500 {
+.text-red-700 {
   --tw-text-opacity: 1;
-  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
+  color: rgb(185 28 28 / var(--tw-text-opacity, 1));
 }
 ```
 
@@ -375,12 +375,12 @@ Tailwind's output as well.
 Once it's running, try adding a line like this near your canary lines:
 
 ```html
-<h4 class="text-3xl text-violet-700 font-bold">Hi this is new text</h4>
+<h3 class="text-3xl text-violet-700 font-bold">Hi this is new text</h3>
 ```
 
 What you should see, once you save, is something like this:
 
-> <h4 class="text-3xl text-violet-700 font-bold">Hi this is new text</h4>
+> <h3 class="text-3xl text-violet-700 dark:text-violet-400 font-bold">Hi this is new text</h3>
 
 You should see the change immediately.
 

@@ -143,7 +143,7 @@ It'd be cool to render tables.
 It'd be cool if this rendered as an actual chart. Imagine if this is smacks per
 month (from the above cats):
 
-|           | Boomerang | Tony | Chief |
+| Month     | Boomerang | Tony | Chief |
 |-----------|-----------|------|-------|
 | January   | 0         | 1    | 25    |
 | February  | 0         | 2    | 27    |

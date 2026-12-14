@@ -16,3 +16,15 @@ Do this after the sitemap has deployed.
   (`content/posts/2025-01-09-default-layout-with-data.md`)
 - [ ] Consider plainer descriptions elsewhere, since they often become the
   snippet under a search result
+
+## Ideas to Consider
+
+Not committed to yet. The Hello, World post has test content for most of these.
+
+- [ ] Render Mermaid diagrams
+- [ ] Render math with MathJax
+- [ ] Embed YouTube videos nicely
+- [ ] Render charts from data
+- [ ] GitHub-flavored Markdown, such as task list checkboxes. Emoji or icons
+  may be enough, or skip it altogether.
+- [ ] Embed images using Cloudinary (there's already an account)

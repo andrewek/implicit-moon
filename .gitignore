@@ -4,3 +4,4 @@ _site/
 yarn.lock
 .cache
 assets/out.css
+a11y_reports/

@@ -129,6 +129,10 @@ There are no automated tests. Run `yarn build`, then look at the affected pages
 with `yarn start`, in light and dark mode, at phone and wide widths. For changes
 to article styling, `content/posts/2024-12-04-hello-world.md` is the test bed.
 
+For accessibility, run `yarn a11y` with the dev server up. It runs Lighthouse on
+every page in the sitemap, in light and dark, at phone and desktop widths, and
+writes `a11y_reports/punch-list.md`.
+
 ## Deployment
 
 Netlify automatically builds and deploys when changes are pushed to the

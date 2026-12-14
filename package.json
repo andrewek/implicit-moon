@@ -5,6 +5,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "a11y": "node scripts/a11y.js",
     "build": "NODE_ENV=production ELEVENTY_ENV=production npx tailwindcss -i ./assets/base.css -o ./assets/out.css --minify && eleventy",
     "start": "npx @11ty/eleventy --serve & tailwindcss -i ./assets/base.css -o ./assets/out.css --watch"
   },

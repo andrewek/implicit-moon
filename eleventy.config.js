@@ -39,11 +39,8 @@ export default async function(eleventyConfig) {
     md.use(anchor, {
       level: [2, 3, 4],
       slugify: eleventyConfig.getFilter("slugify"),
-      permalink: anchor.permalink.linkInsideHeader({
-        class: "heading-anchor",
-        symbol: "#",
-        renderAttrs: () => ({ "aria-label": "Link to this section" }),
-      }),
+      // Wrap the heading text, so screen readers hear only the heading itself
+      permalink: anchor.permalink.headerLink({ class: "heading-anchor" }),
     })
   })
 
@@ -54,7 +51,6 @@ export default async function(eleventyConfig) {
         level: Number(level),
         id,
         html: inner
-          .replace(/<a class="heading-anchor"[\s\S]*?<\/a>/, "")
           .replace(/<[^>]+>/g, "")
           .trim(),
       })))

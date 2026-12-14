@@ -5,7 +5,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Documentation
 
 - **README**: `readme.markdown` (project overview and setup instructions)
-- **Plan documents**: Located in `plans/` directory, formatted as to-do lists
+- **Site features and post ideas**: `post-ideas.md` doubles as a project
+  tracker. Writing a post about a feature implies the feature gets built.
+- **Owner to-dos**: `todo.md` (tasks to do outside the code)
+- **Unpublished posts**: `drafts/`
+
+## Design Principles
+
+- The feel is "kind, thoughtful, and simple": clean and subtle, not flashy. The
+  lunar theme is implicit rather than explicit.
+- Markdown authoring for articles stays plain. Site features shouldn't require
+  authors to change how they write.
+- Pages should render very quickly, with only as much CSS and JavaScript as is
+  really necessary.
+- Articles should read cleanly in light and dark mode, on phones, and when
+  saved as a PDF.
 
 ## Project Overview
 
@@ -48,80 +62,81 @@ The site uses Eleventy 3.0 with ES module syntax. Key configuration in `eleventy
 
 Key Eleventy features:
 - Uses `.eleventyignore` instead of `.gitignore` for file exclusion
-- Syntax highlighting via `@11ty/eleventy-plugin-syntaxhighlight` with Prism Twilight theme
-- Custom filters for date formatting using Luxon (`humanizedDate` and `machineDate`)
+- Syntax highlighting happens at build time, with our own colours
+- Custom filters and collections live in `eleventy.config.js`, with larger
+  helpers in `lib/`
 
-### Directory Structure
+### Where Things Live
 
-```
-content/
-├── content.11tydata.js       # Default layout for all content
-├── index.njk                 # Homepage
-├── posts.njk                 # Post listing page
-└── posts/
-    ├── posts.11tydata.js     # Default layout and tags for posts
-    └── *.md                  # Individual blog posts
+- `content/`: pages and templates for generated files (tags, sitemap and so on)
+- `content/posts/`: blog posts
+- `_includes/`: layouts and shared partials
+- `_data/`: site metadata
+- `assets/`: CSS, client-side JavaScript and images (`out.css` is generated)
 
-_includes/
-└── layouts/
-    ├── base.njk              # Base layout with header, footer, navigation
-    └── post.njk              # Post layout (extends base, adds date and prev/next navigation)
+New files in `assets/` are only published if they have a passthrough copy in
+`eleventy.config.js`, or are imported by `assets/base.css`.
 
-_data/
-└── metadata.js               # Site metadata (title, URL, author info)
+### Layouts
 
-assets/
-├── base.css                  # Tailwind entry point (imports the other CSS files)
-└── out.css                   # Generated Tailwind output (gitignored)
-```
+`.11tydata.js` files set the defaults: every page uses `layouts/base.njk`, and
+posts use `layouts/post.njk` and get the `posts` tag.
 
-### Data Cascade and Layouts
-
-The site uses Eleventy's data cascade via `.11tydata.js` files:
-
-1. **`content/content.11tydata.js`**: Sets `layouts/base.njk` as default layout for all content
-2. **`content/posts/posts.11tydata.js`**: Overrides to use `layouts/post.njk` and adds `posts` tag to all posts
-
-All markdown files in `content/posts/` automatically:
-- Use the post layout (which extends base layout)
-- Get added to the `collections.posts` collection
-- Render with post date and previous/next navigation
+The base layout draws a title for each page. Set `ownHeader: true` if a page or
+layout draws its own.
 
 ### Styling
 
-Uses Tailwind CSS 4, configured in CSS (there is no `tailwind.config.js`):
-- `assets/base.css`: entry point and content sources
-- `assets/tokens.css`: light/dark colour variables and font stacks
-- `assets/article.css`: hand-written article typography, scoped to `.article`
-- `assets/syntax.css`: Prism syntax highlighting colours
-- `assets/site.css`: header, titles, post lists and footer
-- `assets/print.css`: print and save-as-PDF overrides (imported last)
+Uses Tailwind CSS 4, configured in CSS (there is no `tailwind.config.js`).
+`assets/base.css` is the entry point and imports one file per concern (colour
+tokens, article typography, syntax colours, site chrome, print).
 
-Dark mode follows `prefers-color-scheme`.
+- Colours are variables in `assets/tokens.css`. Dark mode follows
+  `prefers-color-scheme`.
+- Article typography is hand-written and scoped to `.article`. Its link and
+  heading styles skip elements that have a class, so hand-styled HTML demos in
+  posts keep their own utility classes. Markdown never adds a class to these.
+- Print styles are imported last so they override everything else.
 
-Footnotes use `markdown-it-footnote` (`[^1]` or `^[inline]`). On wide screens
-`assets/footnotes.js` moves them into the margin; it only loads on posts that
-have footnotes.
+### Posts
 
-### Post Structure
-
-Blog posts use frontmatter with:
+Frontmatter:
 ```yaml
 ---
 title: "Post Title"
-description: "Post description"
+description: "Post description"  # optional; shown in lists and link previews
 date: YYYY-MM-DD
 tags:
   - Eleventy
-  - Other tags
-toc: true    # optional: show a table of contents (off by default)
+toc: true                        # optional: table of contents, off by default
 ---
 ```
 
-Posts are automatically sorted by date and available via `collections.posts`.
+Set `toc: true` on posts with a reading time of 6 minutes or more. Shorter posts
+go without unless there is a specific reason to add one.
+
+Footnotes are `[^1]` or `^[inline]`. They sit in the margin on wide screens and
+at the end of the post otherwise. JavaScript for this only loads on posts that
+have footnotes.
+
+Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
+anchors, reading time and the publish-date moon phase are all generated
+automatically.
+
+## Checking a Change
+
+There are no automated tests. Run `yarn build`, then look at the affected pages
+with `yarn start`, in light and dark mode, at phone and wide widths. For changes
+to article styling, `content/posts/2024-12-04-hello-world.md` is the test bed.
 
 ## Deployment
 
-Netlify automatically builds and deploys when changes are pushed to the repository. Build configuration in `netlify.toml`:
+Netlify automatically builds and deploys when changes are pushed to the
+repository. Build configuration is in `netlify.toml`:
 - Build command: `npm run build`
 - Publish directory: `_site`
+- Node version: 22. Tailwind 4 needs Node 20 or newer; keep this in step with
+  `.tool-versions`.
+
+`yarn.lock` is gitignored, so Netlify installs with `npm` and may resolve newer
+versions than you have locally.

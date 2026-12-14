@@ -27,4 +27,4 @@ Site metadata and other data elements (???) live in `_data`.
 ## Installation for Local Development
 
 Pull the repo, then `asdf install` (or just install whatever's in the
-`.tool-verisons` file however you want). After that, `yarn install`.
+`.tool-versions` file however you want). After that, `yarn install`.

@@ -15,6 +15,28 @@ After you install, `yarn start` to run it, then off you go to
 `http://localhost:8080`. `CTRL+C` to stop the server. It should reload any time
 you make a change to the watched files.
 
+## Diagrams
+
+Write a Mermaid diagram as a fenced `mermaid` code block in any post. Every
+diagram needs a title and description for screen readers, or the build fails:
+
+````markdown
+```mermaid
+graph TD;
+  accTitle: A diamond-shaped graph
+  accDescr: A points to B and C, and both of those point to D.
+  A-->B;
+```
+````
+
+When you
+run `yarn start` or `yarn build`, it's drawn with your local Google Chrome (set
+`CHROME_PATH` if it isn't in the usual macOS spot) and saved to `content/diagrams/`.
+
+**Commit the files in `content/diagrams/`** along with the post. Netlify uses them as
+they are, and the deploy fails if one is missing. `yarn build` also removes
+drawings that are no longer used.
+
 ## Accessibility Audit
 
 With the dev server running (`yarn start`), run this in another terminal:

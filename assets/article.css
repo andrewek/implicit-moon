@@ -148,3 +148,12 @@
     line-height: 1.5;
   }
 }
+
+/* Mermaid diagrams: drawn twice, one per colour scheme. Print gets light. */
+.article .diagram { overflow-x: auto; }
+.article .diagram svg { display: block; margin-inline: auto; min-width: var(--diagram-min); }
+
+@media screen and (prefers-color-scheme: dark) {
+  .article .diagram-light { display: none; }
+  .article .diagram-dark { display: block !important; }
+}

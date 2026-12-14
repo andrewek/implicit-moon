@@ -21,7 +21,7 @@ Do this after the sitemap has deployed.
 
 Not committed to yet. The Hello, World post has test content for most of these.
 
-- [ ] Render Mermaid diagrams
+- [x] Render Mermaid diagrams
 - [ ] Render math with MathJax
 - [ ] Embed YouTube videos nicely
 - [ ] Render charts from data

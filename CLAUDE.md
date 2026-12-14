@@ -119,6 +119,11 @@ Footnotes are `[^1]` or `^[inline]`. They sit in the margin on wide screens and
 at the end of the post otherwise. JavaScript for this only loads on posts that
 have footnotes.
 
+Mermaid diagrams are ordinary ```` ```mermaid ```` blocks (`accTitle` and
+`accDescr` lines are required, for screen readers; the build fails without them). `lib/mermaid.js` draws them with the local
+Chrome during `yarn start` or `yarn build` and saves SVGs in `content/diagrams/`. Commit
+those files: Netlify has no browser and fails the build if one is missing.
+
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
 anchors, reading time and the publish-date moon phase are all generated
 automatically.

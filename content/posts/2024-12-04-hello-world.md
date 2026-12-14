@@ -111,10 +111,12 @@ Or maybe some diffed code samples?
 
 ## Diagrams
 
-We might like a Mermaid diagram someday.
+Here is a Mermaid diagram.
 
 ```mermaid
 graph TD;
+  accTitle: A diamond-shaped graph
+  accDescr: A points to B and C, and both of those point to D.
   A-->B;
   A-->C;
   B-->D;

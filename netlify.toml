@@ -5,3 +5,5 @@
 # Tailwind 4 needs Node 20 or newer. Keep in step with .tool-versions.
 [build.environment]
   NODE_VERSION = "22"
+  # Use the SVGs committed in content/diagrams/; never draw them during a deploy
+  DRAW_DIAGRAMS = "false"

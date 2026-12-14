@@ -41,13 +41,16 @@ main.column { position: relative; z-index: 1; }
 .moon { width: 0.9em; height: 0.9em; flex: none; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.75rem; }
-.tags li {
+.tags a {
+  display: block;
   padding: 0.1rem 0.6rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
   font-size: 0.8125rem;
   color: var(--muted);
 }
+.tags a:hover { color: var(--accent); border-color: var(--accent); }
+.tags .count { margin-inline-start: 0.35rem; opacity: 0.7; }
 
 .quiet-link { color: var(--accent); }
 .quiet-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }

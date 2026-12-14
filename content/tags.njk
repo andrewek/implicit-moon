@@ -1,0 +1,17 @@
+---
+title: Tags
+description: Posts, sorted by topic
+ownHeader: true
+---
+<header class="py-8 sm:py-12">
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="mt-2 text-muted">{{ description }}</p>
+</header>
+
+<ul class="tags">
+  {% for name in collections.tagList %}
+    <li>
+      <a href="/tags/{{ name | slugify }}/">{{ name }}<span class="count">{{ collections[name].length }}</span></a>
+    </li>
+  {% endfor %}
+</ul>

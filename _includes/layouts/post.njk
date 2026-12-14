@@ -15,7 +15,7 @@ ownHeader: true
     {% set topics = tags | topicTags %}
     {% if topics.length %}
       <ul class="tags" aria-label="Tags">
-        {% for tag in topics %}<li>{{ tag }}</li>{% endfor %}
+        {% for tag in topics %}<li><a href="/tags/{{ tag | slugify }}/">{{ tag }}</a></li>{% endfor %}
       </ul>
     {% endif %}
   </header>

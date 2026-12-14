@@ -23,6 +23,14 @@ export default async function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "./assets/og-image.png": "og-image.png" })
 
+  // Every topic tag in use, alphabetically. Drives /tags/ and /tags/<tag>/
+  eleventyConfig.addCollection("tagList", (api) => {
+    const tags = api.getAll().flatMap((item) => item.data.tags ?? [])
+    return [...new Set(tags)]
+      .filter((tag) => tag !== "posts")
+      .sort((a, b) => a.localeCompare(b))
+  })
+
   // Pass tailwind-generated styles through
   eleventyConfig.addPassthroughCopy({
     "./assets/out.css": "style.css"

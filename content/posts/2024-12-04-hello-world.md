@@ -125,8 +125,25 @@ graph TD;
 
 Or we could do something with GraphViz (very similar!).
 
-It'd also be nice to be able to embed some MathJax right in there. Everyone
-loves LaTeX and math notation, right?
+## Math
+
+Everyone loves LaTeX and math notation. Inline math like $e^{i\pi} + 1 = 0$
+sits in a sentence, and prices like $5 or $10 are left alone.
+
+A bigger expression gets its own line:
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+Aligned equations work too:
+
+$$
+\begin{aligned}
+  (a + b)^2 &= (a + b)(a + b) \\
+            &= a^2 + 2ab + b^2
+\end{aligned}
+$$
 
 ## Tables?
 

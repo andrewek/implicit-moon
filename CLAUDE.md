@@ -124,6 +124,10 @@ Mermaid diagrams are ordinary ```` ```mermaid ```` blocks (`accTitle` and
 Chrome during `yarn start` or `yarn build` and saves SVGs in `content/diagrams/`. Commit
 those files: Netlify has no browser and fails the build if one is missing.
 
+Math is `$inline$` or `$$display$$` TeX, typeset to SVG at build time by
+`lib/math.js`. A TeX error fails the build. Posts pass through Nunjucks first, so
+TeX containing `{{`, `{%` or `{#` needs a `{% raw %}` block around it.
+
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
 anchors, reading time and the publish-date moon phase are all generated
 automatically.

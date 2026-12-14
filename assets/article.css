@@ -157,3 +157,8 @@
   .article .diagram-light { display: none; }
   .article .diagram-dark { display: block !important; }
 }
+
+/* Math is typeset at build time (lib/math.js) as SVG in the text colour. */
+.article .math svg { display: inline-block; max-width: none; }
+.article .math-display { overflow-x: auto; overflow-y: hidden; text-align: center; }
+.article .math { position: relative; } /* anchors the hidden MathML */

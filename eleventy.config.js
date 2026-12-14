@@ -2,6 +2,7 @@ import { DateTime } from "luxon"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
 import { mermaidPlugin } from "./lib/mermaid.js"
+import { mathPlugin } from "./lib/math.js"
 import footnote from "markdown-it-footnote"
 import anchor from "markdown-it-anchor"
 import { feedPlugin } from "@11ty/eleventy-plugin-rss"
@@ -30,6 +31,8 @@ export default async function(eleventyConfig) {
 
   // ```mermaid blocks become committed SVGs; see lib/mermaid.js
   eleventyConfig.addPlugin(mermaidPlugin)
+
+  eleventyConfig.addPlugin(mathPlugin)
 
   // [^1] footnotes, numbered without the default square brackets
   eleventyConfig.amendLibrary("md", (md) => {

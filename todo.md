@@ -22,7 +22,7 @@ Do this after the sitemap has deployed.
 Not committed to yet. The Hello, World post has test content for most of these.
 
 - [x] Render Mermaid diagrams
-- [ ] Render math with MathJax
+- [x] Render math with MathJax
 - [ ] Embed YouTube videos nicely
 - [ ] Render charts from data
 - [ ] GitHub-flavored Markdown, such as task list checkboxes. Emoji or icons

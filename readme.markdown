@@ -37,6 +37,15 @@ run `yarn start` or `yarn build`, it's drawn with your local Google Chrome (set
 they are, and the deploy fails if one is missing. `yarn build` also removes
 drawings that are no longer used.
 
+## Math
+
+Write TeX between `$…$` for inline math, or `$$…$$` on their own lines for a
+displayed equation. It's typeset when the site is built, so there's nothing to
+commit and no script for readers. A typo in the TeX fails the build.
+
+Posts are processed by Nunjucks first, so if your TeX contains `{{`, `{%` or
+`{#`, wrap it in `{% raw %}` and `{% endraw %}`.
+
 ## Accessibility Audit
 
 With the dev server running (`yarn start`), run this in another terminal:

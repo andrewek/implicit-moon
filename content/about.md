@@ -9,25 +9,52 @@ I'm Andrew, a software developer and former English and poetry teacher.
 
 ### Conference and meetup talks
 
-- [Opinionated Onboarding](https://www.youtube.com/watch?v=Og7NzaVpceE), Gig
-  City Elixir, May 2024. An opinionated guide to onboarding new Elixir
-  developers.
-- [Better Forms with LiveView](https://www.youtube.com/watch?v=Icmv09q3tUQ),
-  Gig City Elixir, 2023. How to build better forms with Phoenix LiveView.
-- [Better Data Access with Composable Queries](https://www.youtube.com/watch?v=gz58MOcFHcU),
-  Code BEAM America, November 2022. Using `Ecto.Query` to write small, readable query functions
-  that say what the data means, not just how the schema is shaped.
-- [Get Your CRUD Together!](https://www.youtube.com/watch?v=2oyYmKtwuas),
-  ElixirConf EU, June 2022. Ecto doesn't tell you how to organize data access;
-  this proposes a way, using boundaries, repos and query modules.
-- [What Poetry Workshops Teach Us about Code Review](https://www.youtube.com/watch?v=gsjpIDcJWpM),
-  RailsConf (online), April 2021. Code review is often top-down and didactic.
-  The creative writing workshop offers a better model.
-- [Thinking Inside the Box: Checklist-Driven Development](https://www.youtube.com/watch?v=1q3avWdeoPI),
-  Boulder Ruby, March 2020. Starting from *The Checklist Manifesto*, where
-  explicit, checkable requirements can make work more correct and more joyful.
-- [What I Learned about Code Review from Teaching 8th Grade Poetry](https://www.youtube.com/watch?v=RqV_8qCnOa0),
-  Lone Star Elixir, February 2020. The earlier version of the RailsConf talk.
+#### Opinionated Onboarding
+
+Gig City Elixir, May 2024. An opinionated guide to onboarding new Elixir
+developers.
+
+https://www.youtube.com/watch?v=Og7NzaVpceE
+
+#### Better Forms with LiveView
+
+Gig City Elixir, 2023. How to build better forms with Phoenix LiveView.
+
+https://www.youtube.com/watch?v=Icmv09q3tUQ
+
+#### Better Data Access with Composable Queries
+
+Code BEAM America, November 2022. Using `Ecto.Query` to write small, readable
+query functions that say what the data means, not just how the schema is shaped.
+
+https://www.youtube.com/watch?v=gz58MOcFHcU
+
+#### Get Your CRUD Together!
+
+ElixirConf EU, June 2022. Ecto doesn't tell you how to organize data access;
+this proposes a way, using boundaries, repos and query modules.
+
+https://www.youtube.com/watch?v=2oyYmKtwuas
+
+#### What Poetry Workshops Teach Us about Code Review
+
+RailsConf (online), April 2021. Code review is often top-down and didactic. The
+creative writing workshop offers a better model.
+
+https://www.youtube.com/watch?v=gsjpIDcJWpM
+
+#### Thinking Inside the Box: Checklist-Driven Development
+
+Boulder Ruby, March 2020. Starting from *The Checklist Manifesto*, where
+explicit, checkable requirements can make work more correct and more joyful.
+
+https://www.youtube.com/watch?v=1q3avWdeoPI
+
+#### What I Learned about Code Review from Teaching 8th Grade Poetry
+
+Lone Star Elixir, February 2020. The earlier version of the RailsConf talk.
+
+https://www.youtube.com/watch?v=RqV_8qCnOa0
 
 ### Podcasts
 

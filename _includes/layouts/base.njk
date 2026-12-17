@@ -71,5 +71,8 @@
         </div>
       </footer>
     </div>
+    {% if content and 'class="embed"' in content %}
+      <script type="module" src="/embeds.js"></script>
+    {% endif %}
   </body>
 </html>

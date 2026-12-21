@@ -1,4 +1,5 @@
 import { DateTime } from "luxon"
+import yaml from "js-yaml"
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"
 import { moonSvg } from "./lib/moon.js"
 import { mermaidPlugin } from "./lib/mermaid.js"
@@ -13,6 +14,13 @@ import metadata from "./_data/metadata.js"
 export default async function(eleventyConfig) {
   // Use .eleventyignore in lieu of .gitignore
   eleventyConfig.setUseGitIgnore(false);
+
+  // YAML files in _data/. CORE_SCHEMA leaves dates as the strings we wrote
+  eleventyConfig.addDataExtension("yaml", (contents) =>
+    yaml.load(contents, { schema: yaml.CORE_SCHEMA }))
+
+  // The Sveltia CMS editor at /admin/
+  eleventyConfig.addPassthroughCopy({ "admin": "admin" })
 
   // Highlight our syntax please
   eleventyConfig.addPlugin(syntaxHighlight)

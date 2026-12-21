@@ -10,6 +10,14 @@ Do this after the sitemap has deployed.
 - [ ] Under "Sitemaps", submit `https://implicitmoon.com/sitemap.xml`
 - [ ] Check back after a few days to see whether pages are indexed
 
+## Sveltia CMS and the photo gallery
+
+- [ ] After pushing, try signing in at `https://implicitmoon.com/admin/`. "Sign
+  In with GitHub" needs a GitHub OAuth provider set up on the Netlify site;
+  signing in with an access token works without it
+- [ ] Find the Cloudinary cloud name and API key (not the secret), so the CMS
+  can pick photos
+
 ## Writing
 
 - [ ] Add a description to the default layout post

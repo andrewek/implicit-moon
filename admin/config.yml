@@ -1,0 +1,64 @@
+# Sveltia CMS, served at /admin/. It edits the data files in _data/.
+
+backend:
+  name: github
+  repo: andrewek/implicit-moon
+  branch: main
+
+# Sveltia needs a media folder until Cloudinary is configured. Nothing uses it.
+media_folder: assets/uploads
+
+site_url: https://implicitmoon.com
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: data
+    label: Site data
+    files:
+      - name: photos
+        label: Photos
+        file: _data/photos.yaml
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            widget: list
+            root: true
+            summary: "{{fields.title}}"
+            fields:
+              - name: id
+                label: Cloudinary public ID
+                widget: string
+              - { name: title, label: Title, widget: string }
+              - name: date
+                label: Date
+                widget: datetime
+                format: YYYY-MM-DD
+                date_format: YYYY-MM-DD
+                time_format: false
+                required: false
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: description, label: Description, widget: text, required: false }
+              - name: alt
+                label: Alt text
+                widget: string
+                required: false
+                hint: What the photo shows, for screen readers. The title is used if empty.
+      - name: social
+        label: Social links
+        file: _data/social.yaml
+        fields:
+          - name: social
+            label: Links
+            label_singular: Link
+            widget: list
+            root: true
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - name: url
+                label: URL
+                widget: string
+                pattern: ['^https://\S+$', Must be a full https:// address]

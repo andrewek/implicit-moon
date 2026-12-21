@@ -67,7 +67,12 @@
         <div class="column text-sm/6">
           <p>All content &copy; 2024&ndash;{{ metadata.year }} {{ metadata.author.name }}.
           All rights reserved.</p>
-          <p class="mt-2"><a class="underline underline-offset-4" href="/feed.xml">RSS feed</a></p>
+          <ul class="mt-2 flex flex-wrap gap-x-5">
+            <li><a class="underline underline-offset-4" href="/feed.xml">RSS feed</a></li>
+            {% for link in social %}
+              <li><a class="underline underline-offset-4" rel="me" href="{{ link.url }}">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
         </div>
       </footer>
     </div>

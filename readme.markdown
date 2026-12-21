@@ -117,7 +117,14 @@ Main pages all live in `content/`, with blog posts specifically living in
 
 The layouts all live in `_includes/layouts`.
 
-Site metadata and other data elements (???) live in `_data`.
+Site metadata, social links and photos live in `_data`.
+
+## Editing Data
+
+[Sveltia CMS](https://sveltiacms.app) at `/admin/` edits the social links and
+photos. On the live site, saving commits to `main`, which deploys. To edit your
+local files instead, open `http://localhost:8080/admin/` in Chrome, choose "Work
+with Local Repository" and pick this folder.
 
 ## Installation for Local Development
 

@@ -71,7 +71,9 @@ Key Eleventy features:
 - `content/`: pages and templates for generated files (tags, sitemap and so on)
 - `content/posts/`: blog posts
 - `_includes/`: layouts and shared partials
-- `_data/`: site metadata
+- `_data/`: site metadata, plus YAML lists (social links, photos)
+- `admin/`: Sveltia CMS, served at `/admin/`. It edits the YAML in `_data/`, so
+  keep `admin/config.yml` in step with their fields.
 - `assets/`: CSS, client-side JavaScript and images (`out.css` is generated)
 
 New files in `assets/` are only published if they have a passthrough copy in

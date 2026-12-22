@@ -12,10 +12,10 @@ Do this after the sitemap has deployed.
 
 ## Sveltia CMS and the photo gallery
 
-- [ ] After pushing, try signing in at `https://implicitmoon.com/admin/`. "Sign
+- [x] After pushing, try signing in at `https://implicitmoon.com/admin/`. "Sign
   In with GitHub" needs a GitHub OAuth provider set up on the Netlify site;
   signing in with an access token works without it
-- [ ] In the CMS, press "Activate Cloudinary" in the photo picker, and sign in
+- [x] In the CMS, press "Activate Cloudinary" in the photo picker, and sign in
   to Cloudinary when asked
 - [ ] Add the 21 photos, with their dates and details, in the CMS
 

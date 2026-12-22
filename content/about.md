@@ -7,6 +7,8 @@ I write Elixir and Ruby and a lot of nonsense. Senior software engineer at
 Hummingbird. Former English, Math, and Computer science teacher. Cat dad and
 human dad. Pretty deaf. Lincoln, Nebraska, USA
 
+<p>Find me on {% for link in social %}<a rel="me" href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.</p>
+
 ## Talks and Posts Elsewhere
 
 ### Conference and meetup talks

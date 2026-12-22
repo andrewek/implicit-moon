@@ -22,5 +22,8 @@ ownHeader: true
       {% if loop.index <= 3 %}{{ postSummary(post) }}{% endif %}
     {% endfor %}
   </ul>
-  <p class="mt-8"><a class="quiet-link" href="/posts/">All posts →</a></p>
+  <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+    <a class="quiet-link" href="/posts/">All posts →</a>
+    <a class="quiet-link" href="/feed.xml">RSS feed</a>
+  </p>
 </section>

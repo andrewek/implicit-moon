@@ -93,6 +93,27 @@ body:has(.lightbox[open]) { overflow: hidden; }
   height: calc(100% - 4rem);
   object-fit: contain;
 }
+/* Waiting for the next photo: dim the old one, and after a moment add a spinner */
+.lightbox.is-loading .lightbox-image { opacity: 0.35; transition: opacity 0.2s 0.15s; }
+.lightbox.is-loading .lightbox-stage::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% + 1.5rem) auto auto 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.875rem 0 0 -0.875rem;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: lightbox-in 0.2s 0.3s both, lightbox-spin 0.8s linear infinite;
+}
+@keyframes lightbox-in { from { opacity: 0; } }
+@keyframes lightbox-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox.is-loading .lightbox-stage::after { animation: lightbox-in 0.2s 0.3s both; border-top-color: rgb(255 255 255 / 0.25); }
+}
+
 .lightbox-error { max-width: 22rem; padding: 3.5rem 0.75rem 0.5rem; color: #9ca3af; text-align: center; }
 
 .lightbox-info {
@@ -120,16 +141,15 @@ body:has(.lightbox[open]) { overflow: hidden; }
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
-  color: #fff;
-  font-size: 1.75rem;
-  line-height: 1;
+  background: none;
+  color: #9ca3af;
   cursor: pointer;
 }
-.lightbox-button:hover { background: rgb(255 255 255 / 0.2); }
-.lightbox-button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.lightbox-button svg { width: 1.75rem; height: 1.75rem; }
+.lightbox-button:hover { color: #fff; }
+.lightbox-button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; border-radius: 0.375rem; }
 .lightbox-close { inset: 0.75rem 0.75rem auto auto; }
 .lightbox-prev, .lightbox-next { top: 40%; }
 .lightbox-prev { left: 0.75rem; }

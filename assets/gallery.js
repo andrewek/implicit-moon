@@ -18,29 +18,45 @@ for (const img of gallery.querySelectorAll("img")) {
 let index = 0
 const wrap = (i) => (i + items.length) % items.length
 
-function render(i) {
-  index = wrap(i)
-  const data = items[index].dataset
-  error.hidden = true
-  image.hidden = false
+// The photo and its words change together. The old photo stays up, dimmed
+// with a spinner, until the new one has arrived, so nothing jumps about.
+let waiting = null
+
+function settle(ok) {
+  if (!waiting) return
+  const data = waiting
+  waiting = null
+  dialog.classList.remove("is-loading")
   image.alt = data.alt
-  image.srcset = data.srcset
-  image.src = data.src
+  image.hidden = !ok
+  error.hidden = ok
   title.textContent = data.title
   meta.textContent = [data.date, data.location].filter(Boolean).join(" · ")
   meta.hidden = !meta.textContent
   description.textContent = data.description
   description.hidden = !data.description
   count.textContent = `${index + 1} of ${items.length}`
+}
+
+function render(i) {
+  index = wrap(i)
+  const data = items[index].dataset
+  const unchanged = image.getAttribute("src") === data.src && image.getAttribute("srcset") === data.srcset
+  waiting = data
+
+  if (unchanged && image.complete && image.naturalWidth > 0) settle(true)
+  else {
+    dialog.classList.add("is-loading")
+    image.srcset = data.srcset
+    image.src = data.src
+  }
 
   // Warm up the neighbours, so moving along is quick
   for (const near of [index - 1, index + 1]) new Image().src = items[wrap(near)].dataset.src
 }
 
-image.addEventListener("error", () => {
-  image.hidden = true
-  error.hidden = false
-})
+image.addEventListener("load", () => settle(true))
+image.addEventListener("error", () => settle(false))
 
 // Each open viewer is a history entry, so the Back button closes it. A shared
 // link that opens straight into the viewer isn't, so closing that stays here.

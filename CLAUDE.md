@@ -170,8 +170,10 @@ Netlify automatically builds and deploys when changes are pushed to the
 repository. Build configuration is in `netlify.toml`:
 - Build command: `npm run build`
 - Publish directory: `_site`
-- Node version: 22. Tailwind 4 needs Node 20 or newer; keep this in step with
-  `.tool-versions`.
+- Node version: 26 (an LTS release), set by `NODE_VERSION` in `netlify.toml`, which
+  overrides the Netlify UI. Mermaid needs Node 22.12 or newer. Keep the major
+  version in step with `.tool-versions`, and check a clean `yarn install
+  --frozen-lockfile` and `yarn build` before changing it.
 
 `yarn.lock` is committed, so Netlify sees it and installs with `yarn`, getting the
 same dependency versions as local. `npm run build` is only the command that runs

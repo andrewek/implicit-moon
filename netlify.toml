@@ -2,9 +2,11 @@
   publish = "_site"
   command = "npm run build"
 
-# Tailwind 4 needs Node 20 or newer. Keep in step with .tool-versions.
+# Tailwind 4 needs Node 20 or newer, and Mermaid 22.12 or newer. This beats the
+# Node setting in the Netlify UI. Keep the major version in step with
+# .tool-versions.
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "26"
   # Use the SVGs committed in content/diagrams/; never draw them during a deploy
   DRAW_DIAGRAMS = "false"
   # Likewise for video titles and thumbnails in content/embeds/

@@ -173,5 +173,7 @@ repository. Build configuration is in `netlify.toml`:
 - Node version: 22. Tailwind 4 needs Node 20 or newer; keep this in step with
   `.tool-versions`.
 
-`yarn.lock` is gitignored, so Netlify installs with `npm` and may resolve newer
-versions than you have locally.
+`yarn.lock` is committed, so Netlify sees it and installs with `yarn`, getting the
+same dependency versions as local. `npm run build` is only the command that runs
+afterwards. Use `yarn add` and `yarn upgrade` to change dependencies, and commit
+`yarn.lock` with `package.json`. Don't create a `package-lock.json`.

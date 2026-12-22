@@ -3,7 +3,9 @@ title: About
 description: "About me, plus talks and posts published elsewhere."
 ---
 
-I'm Andrew, a software developer and former English and poetry teacher.
+I write Elixir and Ruby and a lot of nonsense. Senior software engineer at
+Hummingbird. Former English, Math, and Computer science teacher. Cat dad and
+human dad. Pretty deaf. Lincoln, Nebraska, USA
 
 ## Talks and Posts Elsewhere
 
@@ -35,13 +37,6 @@ ElixirConf EU, June 2022. Ecto doesn't tell you how to organize data access;
 this proposes a way, using boundaries, repos and query modules.
 
 https://www.youtube.com/watch?v=2oyYmKtwuas
-
-#### What Poetry Workshops Teach Us about Code Review
-
-RailsConf (online), April 2021. Code review is often top-down and didactic. The
-creative writing workshop offers a better model.
-
-https://www.youtube.com/watch?v=gsjpIDcJWpM
 
 #### Thinking Inside the Box: Checklist-Driven Development
 

@@ -17,7 +17,7 @@ Do this after the sitemap has deployed.
   signing in with an access token works without it
 - [ ] In the CMS, press "Activate Cloudinary" in the photo picker, and sign in
   to Cloudinary when asked
-- [ ] Add the 21 photos in `_data/photos.yaml`, or wait for `yarn photos:sync`
+- [ ] Add the 21 photos, with their dates and details, in the CMS
 
 ## Writing
 

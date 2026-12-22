@@ -80,6 +80,13 @@ The title and thumbnail are fetched once, by `yarn start` or `yarn build`, and
 saved to `content/embeds/`. **Commit those files** with the post. The video has
 to be public and allow embedding, or the build fails.
 
+## Photos
+
+Photos are stored in Cloudinary (the `implicit-moon` folder) and listed in
+`_data/photos.yaml`. Add one in the CMS at `/admin/` by choosing it from
+Cloudinary and giving it a title; the date, location, description and alt text
+are optional. The order in the file is the order on `/photos/`.
+
 ## Accessibility Audit
 
 With the dev server running (`yarn start`), run this in another terminal:

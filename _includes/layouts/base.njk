@@ -33,6 +33,9 @@
       <link href="/charts.css" rel="stylesheet" />
       <link href="/chart-theme.css" rel="stylesheet" />
     {% endif %}
+    {% if content and 'class="gallery"' in content %}
+      <link href="/gallery.css" rel="stylesheet" />
+    {% endif %}
   </head>
 
   <body class="bg-page text-ink font-sans antialiased">
@@ -47,6 +50,7 @@
           <div class="flex gap-x-5 sm:gap-x-8 text-sm/6">
             <a class="hover:underline" href="/">Home</a>
             <a class="hover:underline" href="/posts/">Posts</a>
+            <a class="hover:underline" href="/photos/">Photos</a>
             <a class="hover:underline" href="/about/">About</a>
           </div>
         </nav>
@@ -76,6 +80,9 @@
         </div>
       </footer>
     </div>
+    {% if content and 'class="gallery"' in content %}
+      <script type="module" src="/gallery.js"></script>
+    {% endif %}
     {% if content and 'class="embed"' in content %}
       <script type="module" src="/embeds.js"></script>
     {% endif %}

@@ -139,6 +139,17 @@ A YouTube URL on a line of its own becomes a click-to-play preview
 title and thumbnail into `content/embeds/`. Commit those files: like diagrams,
 they are never fetched during a deploy.
 
+### Photos
+
+`/photos/` is a grid of square thumbnails that open in a viewer. The photos live
+in Cloudinary and are listed, in page order, in `_data/photos.yaml`: `id` (the
+Cloudinary public ID), `title`, and optional `date`, `location`, `description`
+and `alt`. Edit it by hand or in Sveltia at `/admin/`. `lib/photos.js` builds
+the image URLs in a few fixed sizes, to keep Cloudinary usage low, and fails the
+build on a bad entry. The page's CSS and JavaScript (`assets/gallery.*`) load
+only there. A photo Cloudinary can't serve becomes a plain "Photo unavailable"
+tile, and the build itself never contacts Cloudinary.
+
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading
 anchors, reading time and the publish-date moon phase are all generated
 automatically.

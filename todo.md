@@ -15,8 +15,9 @@ Do this after the sitemap has deployed.
 - [ ] After pushing, try signing in at `https://implicitmoon.com/admin/`. "Sign
   In with GitHub" needs a GitHub OAuth provider set up on the Netlify site;
   signing in with an access token works without it
-- [ ] Find the Cloudinary cloud name and API key (not the secret), so the CMS
-  can pick photos
+- [ ] In the CMS, press "Activate Cloudinary" in the photo picker, and sign in
+  to Cloudinary when asked
+- [ ] Add the 21 photos in `_data/photos.yaml`, or wait for `yarn photos:sync`
 
 ## Writing
 
@@ -35,4 +36,4 @@ Not committed to yet. The Hello, World post has test content for most of these.
 - [x] Render charts from data
 - [ ] GitHub-flavored Markdown, such as task list checkboxes. Emoji or icons
   may be enough, or skip it altogether.
-- [ ] Embed images using Cloudinary (there's already an account)
+- [x] Embed images using Cloudinary (a photo gallery, for now; not yet in posts)

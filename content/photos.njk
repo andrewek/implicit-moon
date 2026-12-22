@@ -1,0 +1,52 @@
+---
+title: Photos
+description: Photographs I've taken. Select one to see it larger.
+ownHeader: true
+---
+{% set items = photos | galleryItems %}
+
+<header class="py-8 sm:py-12">
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="mt-2 text-muted">{{ description }}</p>
+</header>
+
+{% if items.length %}
+  <ul class="gallery" role="list">
+    {% for photo in items %}
+      <li>
+        <a class="gallery-item" href="{{ photo.full }}" data-slug="{{ photo.slug }}"
+           data-src="{{ photo.full }}" data-srcset="{{ photo.fullSrcset }}"
+           data-title="{{ photo.title }}" data-alt="{{ photo.alt or photo.title }}"
+           data-date="{{ photo.date }}" data-location="{{ photo.location }}"
+           data-description="{{ photo.description }}">
+          <img src="{{ photo.thumb }}" srcset="{{ photo.thumbSrcset }}"
+               sizes="(min-width: 64rem) 11rem, 45vw" alt="{{ photo.alt }}"
+               width="360" height="360"
+               {% if loop.index > 8 %}loading="lazy"{% endif %}>
+          <span class="gallery-caption">{{ photo.title }}</span>
+          <span class="gallery-missing">Photo unavailable</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-stage">
+      <img class="lightbox-image" alt="">
+      <p class="lightbox-error" role="status" hidden>
+        This photo can't be loaded right now. Please try again later.
+      </p>
+    </div>
+    <div class="lightbox-info">
+      <h2 class="lightbox-title"></h2>
+      <p class="lightbox-meta"></p>
+      <p class="lightbox-description"></p>
+    </div>
+    <p class="lightbox-count" aria-live="polite"></p>
+    <button class="lightbox-button lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+{% else %}
+  <p class="text-muted">No photos yet.</p>
+{% endif %}

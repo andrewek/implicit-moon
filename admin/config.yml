@@ -5,8 +5,19 @@ backend:
   repo: andrewek/implicit-moon
   branch: main
 
-# Sveltia needs a media folder until Cloudinary is configured. Nothing uses it.
-media_folder: assets/uploads
+# Photos live in Cloudinary, not in the repository. The API key is the public
+# one; the secret never goes in this file.
+media_libraries:
+  default: false
+  stock_assets: false
+  image_creation: false
+  cloudinary:
+    output_filename_only: true  # save the public ID ("name_abc123.jpg"), not a full URL
+    config:
+      cloud_name: dw9hakkzn
+      api_key: "416852914979398"
+      folder:
+        path: implicit-moon
 
 site_url: https://implicitmoon.com
 
@@ -28,9 +39,7 @@ collections:
             root: true
             summary: "{{fields.title}}"
             fields:
-              - name: id
-                label: Cloudinary public ID
-                widget: string
+              - { name: id, label: Photo, widget: image }
               - { name: title, label: Title, widget: string }
               - name: date
                 label: Date

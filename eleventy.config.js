@@ -6,6 +6,7 @@ import { mermaidPlugin } from "./lib/mermaid.js"
 import { mathPlugin } from "./lib/math.js"
 import { chartsPlugin } from "./lib/charts.js"
 import { embedsPlugin } from "./lib/embeds.js"
+import { photosPlugin } from "./lib/photos.js"
 import footnote from "markdown-it-footnote"
 import anchor from "markdown-it-anchor"
 import { feedPlugin } from "@11ty/eleventy-plugin-rss"
@@ -49,6 +50,9 @@ export default async function(eleventyConfig) {
 
   // A YouTube link on its own line; see lib/embeds.js
   eleventyConfig.addPlugin(embedsPlugin)
+
+  // The photo gallery; see lib/photos.js
+  eleventyConfig.addPlugin(photosPlugin)
 
   // [^1] footnotes, numbered without the default square brackets
   eleventyConfig.amendLibrary("md", (md) => {

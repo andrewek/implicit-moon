@@ -45,7 +45,8 @@
       <header class="site-header sticky top-0 z-50">
         <nav class="column flex items-center py-5" aria-label="Main">
           <div class="flex flex-1 font-semibold">
-            <a href="/" class="-m-1.5 p-1.5">{{ metadata.title }}</a>
+            {# The home page already shows the site name as its heading #}
+            {% if page.url != "/" %}<a href="/" class="-m-1.5 p-1.5">{{ metadata.title }}</a>{% endif %}
           </div>
           <div class="flex gap-x-5 sm:gap-x-8 text-sm/6">
             <a class="hover:underline" href="/">Home</a>

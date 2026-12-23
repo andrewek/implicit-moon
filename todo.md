@@ -17,11 +17,11 @@ Do this after the sitemap has deployed.
   signing in with an access token works without it
 - [x] In the CMS, press "Activate Cloudinary" in the photo picker, and sign in
   to Cloudinary when asked
-- [ ] Add the 21 photos, with their dates and details, in the CMS
+- [x] Add the 21 photos, with their dates and details, in the CMS
 
 ## Writing
 
-- [ ] Add a description to the default layout post
+- [x] Add a description to the default layout post
   (`content/posts/2025-01-09-default-layout-with-data.md`)
 - [ ] Consider plainer descriptions elsewhere, since they often become the
   snippet under a search result

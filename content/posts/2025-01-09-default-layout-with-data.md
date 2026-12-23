@@ -1,5 +1,6 @@
 ---
 title: "Eleventy: Setting a Default Layout (and Other Default Attributes) with Data"
+description: "Use Eleventy data files to apply default attributes to posts"
 date: 2025-01-09
 tags:
   - Eleventy

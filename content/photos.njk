@@ -1,9 +1,15 @@
 ---
 title: Photos
 description: I took these photos. I'll probably take more.
+pagination:
+  data: collections.gallery
+  size: 20  # keep in step with PER_PAGE in lib/photos.js
+  alias: items
+  generatePageOnEmptyData: true
+  addAllPagesToCollections: true
+permalink: "/photos/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 ownHeader: true
 ---
-{% set items = photos | galleryItems %}
 
 <header class="py-8 sm:py-12">
   <h1 class="page-title">{{ title }}</h1>
@@ -14,7 +20,7 @@ ownHeader: true
   <ul class="gallery" role="list">
     {% for photo in items %}
       <li>
-        <a class="gallery-item" href="{{ photo.full }}" data-slug="{{ photo.slug }}"
+        <a class="gallery-item" href="{{ photo.url }}" data-slug="{{ photo.slug }}"
            data-src="{{ photo.full }}" data-srcset="{{ photo.fullSrcset }}"
            data-title="{{ photo.title }}" data-alt="{{ photo.alt or photo.title }}"
            data-date="{{ photo.date }}" data-location="{{ photo.location }}"
@@ -47,6 +53,22 @@ ownHeader: true
     <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </dialog>
+
+  {% if pagination.pages.length > 1 %}
+    <nav class="pager mt-10" aria-label="Pages of photos">
+      <span>
+        {% if pagination.href.previous %}
+          <a class="quiet-link" href="{{ pagination.href.previous }}">← Previous</a>
+        {% endif %}
+      </span>
+      <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+      <span>
+        {% if pagination.href.next %}
+          <a class="quiet-link" href="{{ pagination.href.next }}">Next →</a>
+        {% endif %}
+      </span>
+    </nav>
+  {% endif %}
 {% else %}
   <p class="text-muted">No photos yet.</p>
 {% endif %}

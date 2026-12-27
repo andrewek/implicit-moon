@@ -58,32 +58,29 @@ function render(i) {
 image.addEventListener("load", () => settle(true))
 image.addEventListener("error", () => settle(false))
 
-// Each open viewer is a history entry, so the Back button closes it. A shared
-// link that opens straight into the viewer isn't, so closing that stays here.
-const hashFor = (i) => `#${items[i].dataset.slug}`
-const fromHash = () => items.findIndex((item) => `#${item.dataset.slug}` === location.hash)
+// Each photo has a page of its own, and the viewer borrows its address. Opening
+// the viewer is a history entry, so the Back button closes it. Opening that
+// address afresh shows the photo's own page instead.
+const urlFor = (i) => items[i].getAttribute("href")
+const fromPath = () => items.findIndex((item) => item.getAttribute("href") === location.pathname)
 
-function open(i, { push }) {
+function open(i) {
   render(i)
   if (!dialog.open) dialog.showModal()
-  const state = push ? { lightbox: true } : history.state
-  history[push ? "pushState" : "replaceState"](state, "", hashFor(index))
 }
 
 function step(by) {
   render(index + by)
-  history.replaceState(history.state, "", hashFor(index))
+  history.replaceState(history.state, "", urlFor(index))
 }
 
 dialog.addEventListener("close", () => {
-  if (!location.hash) return
   if (history.state?.lightbox) history.back()
-  else history.replaceState(null, "", location.pathname + location.search)
 })
 
 window.addEventListener("popstate", () => {
-  const i = fromHash()
-  if (i >= 0) open(i, { push: false })
+  const i = fromPath()
+  if (history.state?.lightbox && i >= 0) open(i)
   else if (dialog.open) dialog.close()
 })
 
@@ -92,7 +89,8 @@ for (const [i, link] of items.entries()) {
     // Leave "open in a new tab" and friends alone
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    open(i, { push: true })
+    open(i)
+    history.pushState({ lightbox: true }, "", urlFor(i))
   })
 }
 
@@ -120,6 +118,6 @@ stage.addEventListener("pointerup", (event) => {
 })
 stage.addEventListener("pointercancel", () => { swipeFrom = null })
 
-// A link to one photo opens it
-const first = fromHash()
-if (first >= 0) open(first, { push: false })
+// Links from before photos had pages of their own ended in #photo-name
+const old = items.find((item) => `#${item.dataset.slug}` === location.hash)
+if (old) location.replace(old.getAttribute("href"))

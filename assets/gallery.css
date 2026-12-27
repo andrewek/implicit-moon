@@ -38,6 +38,17 @@
 .gallery-item:hover .gallery-caption,
 .gallery-item:focus-visible .gallery-caption { opacity: 1; }
 
+/* A photo's own page: the picture, its words, and the neighbours */
+.photo-figure { margin: 0 0 1.25rem; }
+.photo-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin-inline: auto;
+  border-radius: 0.375rem;
+}
+.photo-description { text-wrap: pretty; color: var(--ink-soft); }
+
 /* A photo that won't load becomes a plain tile with its title */
 .gallery-missing { display: none; }
 .is-broken .gallery-item {

@@ -1,0 +1,50 @@
+---
+pagination:
+  data: collections.gallery
+  size: 1
+  alias: photo
+  addAllPagesToCollections: true
+permalink: "{{ photo.url }}"
+ownHeader: true
+eleventyComputed:
+  title: "{{ photo.title }}"
+  description: "{{ photo.summary }}"
+  ogImage: "{{ photo.share }}"
+  ogImageAlt: "{{ photo.alt or photo.title }}"
+---
+{# One page for each photo. This is what a shared link shows in a preview. #}
+<article class="photo-page">
+  <header class="pt-6 pb-4 sm:pt-10">
+    <p class="text-sm"><a class="quiet-link" href="{{ photo.galleryUrl }}">← All photos</a></p>
+    <h1 class="page-title mt-4">{{ photo.title }}</h1>
+    {% if photo.date or photo.location %}
+      <p class="mt-2 text-muted">{{ [photo.date, photo.location] | select | join(" · ") }}</p>
+    {% endif %}
+  </header>
+
+  <figure class="photo-figure">
+    <img src="{{ photo.full }}" srcset="{{ photo.fullSrcset }}"
+         sizes="(min-width: 60rem) 56rem, 100vw" alt="{{ photo.alt or photo.title }}">
+  </figure>
+
+  {% if photo.description %}
+    <p class="photo-description">{{ photo.description }}</p>
+  {% endif %}
+
+  {% set pages = pagination.pages %}
+  {% set here = pagination.pageNumber %}
+  <nav class="post-nav" aria-label="More photos">
+    {% if pagination.href.previous %}
+      <a class="post-nav-link" rel="prev" href="{{ pagination.href.previous }}">
+        <span class="post-nav-label"><span aria-hidden="true">&larr;</span> Previous<span class="sr-only"> photo</span></span>
+        <span class="post-nav-title">{{ pages[here - 1][0].title }}</span>
+      </a>
+    {% endif %}
+    {% if pagination.href.next %}
+      <a class="post-nav-link post-nav-next" rel="next" href="{{ pagination.href.next }}">
+        <span class="post-nav-label">Next<span class="sr-only"> photo</span> <span aria-hidden="true">&rarr;</span></span>
+        <span class="post-nav-title">{{ pages[here + 1][0].title }}</span>
+      </a>
+    {% endif %}
+  </nav>
+</article>

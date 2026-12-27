@@ -146,8 +146,13 @@ in Cloudinary and are listed, in page order, in `_data/photos.yaml`: `id` (the
 Cloudinary public ID), `title`, and optional `date`, `location`, `description`
 and `alt`. Edit it by hand or in Sveltia at `/admin/`. `lib/photos.js` builds
 the image URLs in a few fixed sizes, to keep Cloudinary usage low, and fails the
-build on a bad entry. The page's CSS and JavaScript (`assets/gallery.*`) load
-only there. A photo Cloudinary can't serve becomes a plain "Photo unavailable"
+build on a bad entry. The page shows 20 photos at a time (`/photos/`, then
+`/photos/page/2/` and so on). `size` in `content/photos.njk` and `PER_PAGE` in
+`lib/photos.js` must match. Each photo also has a page of its own,
+`/photos/<name>/` (`content/photo.njk`), which is what a shared link previews:
+its title, description and a 1200 x 630 crop of the photo. The viewer borrows
+that address while it's open, so the Back button closes it. It steps through the
+photos on its own page of the gallery. The page's CSS and JavaScript (`assets/gallery.*`) load only there. A photo Cloudinary can't serve becomes a plain "Photo unavailable"
 tile, and the build itself never contacts Cloudinary.
 
 Tag pages, the post list's pagination, the RSS feed, the sitemap, heading

@@ -21,10 +21,10 @@
     {% else %}
       <meta property="og:type" content="website">
     {% endif %}
-    <meta property="og:image" content="{{ metadata.url }}/og-image.png">
+    <meta property="og:image" content="{{ ogImage or (metadata.url + '/og-image.png') }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A crescent moon in a night sky, above the words The Moon is Implicit">
+    <meta property="og:image:alt" content="{{ ogImageAlt or 'A crescent moon in a night sky, above the words The Moon is Implicit' }}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="{{ metadata.title }}" href="/feed.xml">
@@ -33,7 +33,7 @@
       <link href="/charts.css" rel="stylesheet" />
       <link href="/chart-theme.css" rel="stylesheet" />
     {% endif %}
-    {% if content and 'class="gallery"' in content %}
+    {% if content and ('class="gallery"' in content or 'class="photo-page"' in content) %}
       <link href="/gallery.css" rel="stylesheet" />
     {% endif %}
   </head>

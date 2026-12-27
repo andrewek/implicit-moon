@@ -151,7 +151,7 @@ build on a bad entry. The page shows 20 photos at a time (`/photos/`, then
 `/photos/page/2/` and so on). `size` in `content/photos.njk` and `PER_PAGE` in
 `lib/photos.js` must match. Each photo also has a page of its own,
 `/photos/<name>/` (`content/photo.njk`), which is what a shared link previews:
-its title, description and a 1200 x 630 crop of the photo. The viewer borrows
+its title, "Photograph by" you, and a 1200 x 630 crop of the photo. The viewer borrows
 that address while it's open, so the Back button closes it. It steps through the
 photos on its own page of the gallery. The page's CSS and JavaScript (`assets/gallery.*`) load only there. A photo Cloudinary can't serve becomes a plain "Photo unavailable"
 tile, and the build itself never contacts Cloudinary.

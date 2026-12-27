@@ -8,7 +8,7 @@ permalink: "{{ photo.url }}"
 ownHeader: true
 eleventyComputed:
   title: "{{ photo.title }}"
-  description: "{{ photo.summary }}"
+  description: "Photograph by {{ metadata.author.name }}"
   ogImage: "{{ photo.share }}"
   ogImageAlt: "{{ photo.alt or photo.title }}"
 ---

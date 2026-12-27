@@ -86,7 +86,7 @@ Photos are stored in Cloudinary (the `implicit-moon` folder) and listed in
 `_data/photos.yaml`. Add one in the CMS at `/admin/` by choosing it from
 Cloudinary and giving it a title; the date, location, description and alt text
 are optional. The order in the file is the order on `/photos/`, 20 to a page. Every photo also gets its own page, `/photos/<name>/`, with the
-title and description in link previews.
+title and a "Photograph by" credit in link previews.
 
 ## Accessibility Audit
 

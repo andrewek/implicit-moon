@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Post Page Layout"
-description: "Let's make our posts look nicer"
+subtitle: "Let's make our posts look nicer"
+description: "Add a layout for posts with a published date and links to the next and previous posts."
 date: 2024-12-09
 toc: true
 tags:

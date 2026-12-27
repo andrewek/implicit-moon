@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Site Header Section"
-description: "I need a hero"
+subtitle: "I need a hero"
+description: "Build a header section for the home page with Tailwind, including a gradient heading."
 date: 2025-01-03
 toc: true
 tags:

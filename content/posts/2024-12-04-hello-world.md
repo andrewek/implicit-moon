@@ -1,6 +1,7 @@
 ---
 title: Hello, World
-description: Introductory test post
+subtitle: Introductory test post
+description: "A test post with sample headings, code, diagrams, math and tables, used to check how the site displays posts."
 date: 2024-12-04
 toc: true
 ---

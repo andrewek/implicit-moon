@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Posts Index Page"
-description: "Make Our Posts Findable"
+subtitle: "Make Our Posts Findable"
+description: "Build a page that lists every post, newest first, using Eleventy collections."
 date: 2024-12-08
 tags:
   - Eleventy

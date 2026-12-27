@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Installing Tailwind"
-description: "Let's make our posts look nicer yet!"
+subtitle: "Let's make our posts look nicer yet!"
+description: "Install Tailwind CSS in an Eleventy project, wire it into the build, and start styling the site."
 date: 2024-12-12
 toc: true
 tags:

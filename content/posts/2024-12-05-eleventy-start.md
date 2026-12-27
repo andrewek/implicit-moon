@@ -1,6 +1,7 @@
 ---
 title: Laying Out the Technical Vision of the Site
-description: Hopefully this helps us build the thing?
+subtitle: Hopefully this helps us build the thing?
+description: "Why I'm building this site from scratch with Eleventy, and an outline of the steps this series will cover."
 date: 2024-12-05
 tags:
   - Eleventy

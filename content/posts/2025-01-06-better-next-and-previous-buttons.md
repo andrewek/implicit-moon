@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Better Next and Previous Buttons"
-description: "We're styling everything else, so why not this?"
+subtitle: "We're styling everything else, so why not this?"
+description: "Restyle the next and previous post links at the bottom of each post with Tailwind."
 date: 2025-01-06
 tags:
   - Eleventy

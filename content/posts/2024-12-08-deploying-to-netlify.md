@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Deploying to Netlify"
-description: "Let's show the world"
+subtitle: "Let's show the world"
+description: "Get your Eleventy site deployed to Netlify."
 date: 2024-12-08
 tags:
   - Eleventy

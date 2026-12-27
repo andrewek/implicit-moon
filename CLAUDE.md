@@ -106,7 +106,8 @@ Frontmatter:
 ```yaml
 ---
 title: "Post Title"
-description: "Post description"  # optional; shown in lists and link previews
+description: "Post description"  # plain; shown in lists, search results and link previews
+subtitle: "A line under the title" # optional; only on the post's own page, which falls back to the description
 date: YYYY-MM-DD
 tags:
   - Eleventy

@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Prose Layout for Content"
-description: "All about typography .... except not?"
+subtitle: "All about typography .... except not?"
+description: "Style article text with the Tailwind Typography plugin."
 date: 2025-01-04
 toc: true
 tags:

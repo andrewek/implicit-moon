@@ -23,7 +23,7 @@ Do this after the sitemap has deployed.
 
 - [x] Add a description to the default layout post
   (`content/posts/2025-01-09-default-layout-with-data.md`)
-- [ ] Consider plainer descriptions elsewhere, since they often become the
+- [x] Consider plainer descriptions elsewhere, since they often become the
   snippet under a search result
 
 ## Ideas to Consider

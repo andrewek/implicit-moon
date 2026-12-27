@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Our First Post"
-description: "Blogging / Blogging / Blogging"
+subtitle: "Blogging / Blogging / Blogging"
+description: "Write and publish a first post in Markdown with Eleventy, and keep drafts out of the published site."
 date: 2024-12-07
 tags:
   - Eleventy

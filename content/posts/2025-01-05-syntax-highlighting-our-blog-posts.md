@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Syntax Highlighting Our Code Samples"
-description: "Just a splash of color"
+subtitle: "Just a splash of color"
+description: "Add build-time syntax highlighting to code blocks in an Eleventy site, including highlighting specific lines."
 date: 2025-01-05
 tags:
   - Eleventy

@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Base Site Layout"
-description: "Headers and bodies and footers, oh my!"
+subtitle: "Headers and bodies and footers, oh my!"
+description: "Style the base layout with Tailwind: a top navigation, a footer, and light and dark modes."
 date: 2025-01-02
 toc: true
 tags:

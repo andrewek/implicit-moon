@@ -8,8 +8,10 @@ ownHeader: true
 <article>
   <header class="py-8 sm:py-12">
     <h1 class="page-title">{{ title }}</h1>
-    {% if description %}
-      <p class="mt-3 text-lg text-muted text-pretty">{{ description }}</p>
+    {# The subtitle is for the page alone; descriptions are for lists, search and previews #}
+    {% set lede = subtitle or description %}
+    {% if lede %}
+      <p class="mt-3 text-lg text-muted text-pretty">{{ lede }}</p>
     {% endif %}
     <div class="mt-4">{{ postMeta(page.date, content) }}</div>
     {% set topics = tags | topicTags %}

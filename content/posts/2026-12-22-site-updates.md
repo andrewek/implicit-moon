@@ -1,6 +1,7 @@
 ---
 title: Proof of Life
-description: Some updates and some more updates
+subtitle: Some updates and some more updates
+description: "What's changed in the two years since my last post, and what might be coming next."
 date: 2026-12-22
 toc: false
 ---

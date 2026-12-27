@@ -1,6 +1,7 @@
 ---
 title: "Eleventy: Zero to Hello World"
-description: "Zero to Hello World"
+subtitle: "Zero to Hello World"
+description: "Set up a new Eleventy project from an empty directory: dependencies, configuration, a base layout and a first page."
 date: 2024-12-06
 toc: true
 tags:
